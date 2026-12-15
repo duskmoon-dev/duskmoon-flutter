@@ -21,6 +21,7 @@ dependencies:
   flutter:
     sdk: flutter
   duskmoon_theme: ^2.4.0
+  duskmoon_icons: ^0.1.0-dev.1
   duskmoon_theme_bloc: ^2.4.0
   duskmoon_widgets: ^2.4.0
   duskmoon_settings: ^2.4.0

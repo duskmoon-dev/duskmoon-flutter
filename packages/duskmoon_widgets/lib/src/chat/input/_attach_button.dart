@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:duskmoon_icons/duskmoon_icons.dart';
 
 import '../models/dm_chat_attachment.dart';
 
@@ -52,6 +53,6 @@ class AttachButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
         tooltip: 'Attach',
         onPressed: enabled ? _pick : null,
-        icon: const Icon(Icons.attach_file),
+        icon: const DmIcon(DmIcons.attachment),
       );
 }

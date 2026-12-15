@@ -17,6 +17,7 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
+  duskmoon_icons: ^0.1.0-dev.1
   flutter:
     sdk: flutter
 

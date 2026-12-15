@@ -1,0 +1,111 @@
+import 'package:duskmoon_icons/duskmoon_icons_registry.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  Widget host(Widget child, {TextDirection direction = TextDirection.ltr}) =>
+      Directionality(textDirection: direction, child: child);
+
+  testWidgets('inherits size, disabled opacity and current color',
+      (tester) async {
+    await tester.pumpWidget(host(const IconTheme(
+      data: IconThemeData(size: 20, color: Color(0xFF123456), opacity: 0.5),
+      child: DmIcon(DmIcons.search),
+    )));
+    await tester.pumpAndSettle();
+    final svg = tester.widget<SvgPicture>(find.byType(SvgPicture));
+    expect(svg.width, 20);
+    expect(svg.height, 20);
+    expect(
+      svg.colorFilter,
+      ColorFilter.mode(
+        const Color(0xFF123456).withValues(alpha: 0.5),
+        BlendMode.srcIn,
+      ),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('decorative glyph is silent and standalone label is spoken once',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(host(const Column(children: [
+        DmIcon(DmIcons.search),
+        DmIcon(DmIcons.search, semanticLabel: 'Search documents'),
+      ])));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Search documents'), findsOneWidget);
+      expect(find.bySemanticsLabel('search'), findsNothing);
+    } finally {
+      semantics.dispose();
+    }
+  });
+
+  testWidgets('only logical direction references mirror in RTL',
+      (tester) async {
+    await tester.pumpWidget(host(
+      const DmIcon(DmIconRoles.navigationBack),
+      direction: TextDirection.rtl,
+    ));
+    await tester.pumpAndSettle();
+    final transform = tester.widget<Transform>(find.byType(Transform));
+    expect(transform.transform.entry(0, 0), -1);
+
+    await tester.pumpWidget(host(
+      const DmIcon(DmIcons.arrowLeft),
+      direction: TextDirection.rtl,
+    ));
+    expect(find.byType(Transform), findsNothing);
+
+    await tester.pumpWidget(host(
+      const DmIcon(DmIconRoles.navigationBack, mirrorInRtl: false),
+      direction: TextDirection.rtl,
+    ));
+    expect(find.byType(Transform), findsNothing);
+  });
+
+  test(
+      'state and variant resolution is explicit and unknown names stay unknown',
+      () {
+    expect(DmIcons.star.variant, 'outline');
+    expect(DmIcons.starSolid.variant, 'solid');
+    expect(DmIcons.star.data.svg, isNot(DmIcons.starSolid.data.svg));
+    expect(resolveDmIcon('ui:image-off')?.id, 'ui:image-off');
+    expect(resolveDmIcon('ui:image-error')?.id, 'ui:image-error');
+    expect(resolveDmIcon('navigation.back')?.mirrorInRtl, isTrue);
+    expect(resolveDmIcon('role:navigation.back')?.mirrorInRtl, isTrue);
+    expect(resolveDmIcon('close')?.id, 'ui:close');
+    expect(resolveDmIcon('mdi:close'), isNull);
+    expect(
+        resolveDmIcon('mdi:close', allowLegacyAliases: true)?.id, 'ui:close');
+    expect(resolveDmIcon('ui:search', variant: 'solid'), isNull);
+    expect(resolveDmIcon('mdi:github', allowLegacyAliases: true), isNull);
+    expect(resolveDmIcon('unknown:close'), isNull);
+    expect(resolveDmIcon('constructor'), isNull);
+    expect(resolveDmIcon('toString'), isNull);
+  });
+
+  testWidgets('brand lockup retains its aspect ratio and does not mirror',
+      (tester) async {
+    const ref = DmBrandIcons.duskmoonLockup;
+    await tester.pumpWidget(host(
+      const DmBrandMark(ref, height: 32),
+      direction: TextDirection.rtl,
+    ));
+    await tester.pumpAndSettle();
+    final svg = tester.widget<SvgPicture>(find.byType(SvgPicture));
+    expect(
+        svg.width, 32 * ref.definition.viewBox[2] / ref.definition.viewBox[3]);
+    expect(svg.width, greaterThan(svg.height!));
+    expect(svg.colorFilter, isNull);
+    expect(find.byType(Transform), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('UI renderer rejects brand palette flattening', (tester) async {
+    await tester.pumpWidget(host(const DmIcon(DmBrandIcons.duskmoon)));
+    expect(tester.takeException(), isArgumentError);
+  });
+}

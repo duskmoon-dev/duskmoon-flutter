@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:duskmoon_code_engine/duskmoon_code_engine.dart';
+import 'package:duskmoon_icons/duskmoon_icons.dart';
 
 void main() {
   group('DmCodeEditorToolbar', () {
@@ -12,6 +13,25 @@ void main() {
 
     tearDown(() {
       controller.dispose();
+    });
+
+    testWidgets('built-in action keeps metadata but renders original SVG',
+        (tester) async {
+      final action = DmEditorAction.search(controller);
+      expect(action.icon, Icons.search);
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: DmCodeEditorToolbar(controller: controller, actions: [action]),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      expect(
+          find.byWidgetPredicate(
+              (widget) => widget is DmIcon && widget.icon.id == 'ui:search'),
+          findsOneWidget);
+      expect(find.byIcon(Icons.search), findsNothing);
+      final button = tester.widget<IconButton>(find.byType(IconButton));
+      expect(button.onPressed, isNotNull);
     });
 
     testWidgets('renders title text', (tester) async {

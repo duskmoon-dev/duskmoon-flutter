@@ -39,12 +39,13 @@ class DmChatInput extends StatefulWidget {
     this.leading,
     this.trailing,
     this.idleActionIcon,
+    this.idleActionIconWidget,
     this.idleActionTooltip,
     this.onIdleAction,
     this.minLines = 1,
     this.maxLines = 8,
     this.submitShortcut = DmChatSubmitShortcut.cmdEnter,
-  });
+  }) : assert(idleActionIcon == null || idleActionIconWidget == null);
 
   final DmChatSendCallback onSend;
   final VoidCallback? onStop;
@@ -71,6 +72,9 @@ class DmChatInput extends StatefulWidget {
   final Widget? leading;
   final Widget? trailing;
   final IconData? idleActionIcon;
+
+  /// SVG or custom idle glyph; mutually exclusive with [idleActionIcon].
+  final Widget? idleActionIconWidget;
   final String? idleActionTooltip;
   final VoidCallback? onIdleAction;
   final int minLines;
@@ -287,6 +291,7 @@ class _DmChatInputState extends State<DmChatInput> {
                           onStop: widget.onStop ?? () {},
                           enabled: _canSend,
                           idleIcon: widget.idleActionIcon,
+                          idleIconWidget: widget.idleActionIconWidget,
                           idleTooltip: widget.idleActionTooltip,
                           onIdlePressed: widget.onIdleAction,
                         ),

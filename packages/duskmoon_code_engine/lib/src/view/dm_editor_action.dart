@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:duskmoon_icons/duskmoon_icons.dart';
 
 import '../commands/commands.dart';
 import '../commands/clipboard.dart';
@@ -13,13 +14,21 @@ import 'editor_view_controller.dart';
 class DmEditorAction {
   const DmEditorAction({
     required this.icon,
+    this.iconWidget,
     required this.tooltip,
     this.onPressed,
     this.isEnabled,
   });
 
-  /// The icon to display.
+  /// Legacy font glyph retained for existing data consumers and custom actions.
   final IconData icon;
+
+  /// Explicit visual override. The toolbar uses this before [icon].
+  ///
+  /// The legacy field remains required so existing model readers keep their
+  /// non-nullable API. Built-in factories provide both compatibility metadata
+  /// and an original SVG glyph; caller-created IconData-only actions are unchanged.
+  final Widget? iconWidget;
 
   /// Tooltip shown on hover.
   final String tooltip;
@@ -34,6 +43,7 @@ class DmEditorAction {
   factory DmEditorAction.undo(EditorViewController controller) {
     return DmEditorAction(
       icon: Icons.undo,
+      iconWidget: const DmIcon(DmIcons.undo, size: 18),
       tooltip: 'Undo',
       isEnabled: () => !controller.view.readOnly && controller.canUndo,
       onPressed: () {
@@ -48,6 +58,7 @@ class DmEditorAction {
   factory DmEditorAction.redo(EditorViewController controller) {
     return DmEditorAction(
       icon: Icons.redo,
+      iconWidget: const DmIcon(DmIcons.redo, size: 18),
       tooltip: 'Redo',
       isEnabled: () => !controller.view.readOnly && controller.canRedo,
       onPressed: () {
@@ -62,6 +73,7 @@ class DmEditorAction {
   factory DmEditorAction.search(EditorViewController controller) {
     return DmEditorAction(
       icon: Icons.search,
+      iconWidget: const DmIcon(DmIcons.search, size: 18),
       tooltip: 'Search',
       onPressed: () {
         controller.view.toggleSearch();
@@ -73,6 +85,7 @@ class DmEditorAction {
   factory DmEditorAction.copy(EditorViewController controller) {
     return DmEditorAction(
       icon: Icons.copy,
+      iconWidget: const DmIcon(DmIcons.copy, size: 18),
       tooltip: 'Copy',
       isEnabled: () => !controller.selection.main.isEmpty,
       onPressed: () {
@@ -88,6 +101,7 @@ class DmEditorAction {
   factory DmEditorAction.cut(EditorViewController controller) {
     return DmEditorAction(
       icon: Icons.cut,
+      iconWidget: const DmIcon(DmIcons.cut, size: 18),
       tooltip: 'Cut',
       isEnabled: () =>
           !controller.view.readOnly && !controller.selection.main.isEmpty,
@@ -101,6 +115,7 @@ class DmEditorAction {
   factory DmEditorAction.paste(EditorViewController controller) {
     return DmEditorAction(
       icon: Icons.paste,
+      iconWidget: const DmIcon(DmIcons.paste, size: 18),
       tooltip: 'Paste',
       isEnabled: () => !controller.view.readOnly,
       onPressed: () {
