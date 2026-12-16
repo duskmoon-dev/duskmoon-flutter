@@ -323,12 +323,14 @@ void main() {
 
         // Initially undo/redo toolbar buttons should be disabled (onPressed == null)
         final undoButton = tester.widget<IconButton>(
-          find.widgetWithIcon(IconButton, Icons.undo),
+          find.byWidgetPredicate(
+            (widget) => widget is IconButton && widget.tooltip == 'Undo',
+          ),
         );
         expect(undoButton.onPressed, isNull);
 
         // Tap the Search toolbar button to open SearchPanel
-        await tester.tap(find.byIcon(Icons.search));
+        await tester.tap(find.byTooltip('Search'));
         await tester.pumpAndSettle();
         expect(find.byType(SearchPanel), findsOneWidget);
 
