@@ -99,174 +99,176 @@ import 'ui/cut.dart' as icon93;
 import 'ui/dashboard.dart' as icon94;
 import 'ui/database.dart' as icon95;
 import 'ui/devices.dart' as icon96;
-import 'ui/download.dart' as icon97;
-import 'ui/drag_handle.dart' as icon98;
-import 'ui/edit.dart' as icon99;
-import 'ui/error_circle.dart' as icon100;
-import 'ui/expand.dart' as icon101;
-import 'ui/external_link.dart' as icon102;
-import 'ui/eye.dart' as icon103;
-import 'ui/eye_off.dart' as icon104;
-import 'ui/file.dart' as icon105;
-import 'ui/file_audio.dart' as icon106;
-import 'ui/file_code.dart' as icon107;
-import 'ui/file_diff.dart' as icon108;
-import 'ui/file_download.dart' as icon109;
-import 'ui/file_image.dart' as icon110;
-import 'ui/file_pdf.dart' as icon111;
-import 'ui/file_signature.dart' as icon112;
-import 'ui/file_text.dart' as icon113;
-import 'ui/file_tree.dart' as icon114;
-import 'ui/file_upload.dart' as icon115;
-import 'ui/file_video.dart' as icon116;
-import 'ui/filter.dart' as icon117;
-import 'ui/filter_off.dart' as icon118;
-import 'ui/fingerprint.dart' as icon119;
-import 'ui/folder.dart' as icon120;
-import 'ui/folder_add.dart' as icon121;
-import 'ui/folder_lock.dart' as icon122;
-import 'ui/folder_open.dart' as icon123;
-import 'ui/fullscreen.dart' as icon124;
-import 'ui/fullscreen_exit.dart' as icon125;
-import 'ui/function.dart' as icon126;
-import 'ui/gauge.dart' as icon127;
-import 'ui/git_branch.dart' as icon128;
-import 'ui/git_commit.dart' as icon129;
-import 'ui/git_merge.dart' as icon130;
-import 'ui/globe.dart' as icon131;
-import 'ui/grid.dart' as icon132;
-import 'ui/hard_drive.dart' as icon133;
-import 'ui/heading.dart' as icon134;
-import 'ui/headphones.dart' as icon135;
-import 'ui/heart.dart' as icon136;
-import 'ui/help_circle.dart' as icon137;
-import 'ui/history.dart' as icon138;
-import 'ui/home.dart' as icon139;
-import 'ui/hook.dart' as icon140;
-import 'ui/hub.dart' as icon141;
-import 'ui/image.dart' as icon142;
-import 'ui/image_error.dart' as icon143;
-import 'ui/image_off.dart' as icon144;
-import 'ui/inbox.dart' as icon145;
-import 'ui/info_circle.dart' as icon146;
-import 'ui/italic.dart' as icon147;
-import 'ui/key.dart' as icon148;
-import 'ui/keyboard.dart' as icon149;
-import 'ui/keyboard_hide.dart' as icon150;
-import 'ui/keyring.dart' as icon151;
-import 'ui/language.dart' as icon152;
-import 'ui/laptop.dart' as icon153;
-import 'ui/layers.dart' as icon154;
-import 'ui/link.dart' as icon155;
-import 'ui/link_off.dart' as icon156;
-import 'ui/list.dart' as icon157;
-import 'ui/list_check.dart' as icon158;
-import 'ui/list_ordered.dart' as icon159;
-import 'ui/loading.dart' as icon160;
-import 'ui/lock.dart' as icon161;
-import 'ui/logs.dart' as icon162;
-import 'ui/map_pin.dart' as icon163;
-import 'ui/maximize.dart' as icon164;
-import 'ui/memory.dart' as icon165;
-import 'ui/menu.dart' as icon166;
-import 'ui/microphone.dart' as icon167;
-import 'ui/microphone_off.dart' as icon168;
-import 'ui/minimize.dart' as icon169;
-import 'ui/minus.dart' as icon170;
-import 'ui/minus_circle.dart' as icon171;
-import 'ui/monitor.dart' as icon172;
-import 'ui/moon.dart' as icon173;
-import 'ui/more_horizontal.dart' as icon174;
-import 'ui/more_vertical.dart' as icon175;
-import 'ui/network.dart' as icon176;
-import 'ui/package.dart' as icon177;
-import 'ui/page_first.dart' as icon178;
-import 'ui/page_jump.dart' as icon179;
-import 'ui/page_last.dart' as icon180;
-import 'ui/palette.dart' as icon181;
-import 'ui/paste.dart' as icon182;
-import 'ui/pause.dart' as icon183;
-import 'ui/pin.dart' as icon184;
-import 'ui/pin_off.dart' as icon185;
-import 'ui/play.dart' as icon186;
-import 'ui/plug.dart' as icon187;
-import 'ui/plug_off.dart' as icon188;
-import 'ui/plus_circle.dart' as icon189;
-import 'ui/power.dart' as icon190;
-import 'ui/puzzle.dart' as icon191;
-import 'ui/quote.dart' as icon192;
-import 'ui/radio_checked.dart' as icon193;
-import 'ui/radio_unchecked.dart' as icon194;
-import 'ui/redo.dart' as icon195;
-import 'ui/refresh.dart' as icon196;
-import 'ui/regex.dart' as icon197;
-import 'ui/replace.dart' as icon198;
-import 'ui/route.dart' as icon199;
-import 'ui/save.dart' as icon200;
-import 'ui/save_check.dart' as icon201;
-import 'ui/search.dart' as icon202;
-import 'ui/send.dart' as icon203;
-import 'ui/server.dart' as icon204;
-import 'ui/server_network.dart' as icon205;
-import 'ui/settings.dart' as icon206;
-import 'ui/share.dart' as icon207;
-import 'ui/shield.dart' as icon208;
-import 'ui/shield_check.dart' as icon209;
-import 'ui/shield_key.dart' as icon210;
-import 'ui/shield_lock.dart' as icon211;
-import 'ui/sidebar_left.dart' as icon212;
-import 'ui/sidebar_right.dart' as icon213;
-import 'ui/sign_in.dart' as icon214;
-import 'ui/sign_out.dart' as icon215;
-import 'ui/sliders.dart' as icon216;
-import 'ui/smartphone.dart' as icon217;
-import 'ui/sort.dart' as icon218;
-import 'ui/sort_ascending.dart' as icon219;
-import 'ui/sort_descending.dart' as icon220;
-import 'ui/sparkles.dart' as icon221;
-import 'ui/sparkles_off.dart' as icon222;
-import 'ui/split_view.dart' as icon223;
-import 'ui/star.dart' as icon224;
-import 'ui/steer.dart' as icon225;
-import 'ui/stop.dart' as icon226;
-import 'ui/stop_circle.dart' as icon227;
-import 'ui/strikethrough.dart' as icon228;
-import 'ui/sun.dart' as icon229;
-import 'ui/sync.dart' as icon230;
-import 'ui/table.dart' as icon231;
-import 'ui/tablet.dart' as icon232;
-import 'ui/tag.dart' as icon233;
-import 'ui/tags.dart' as icon234;
-import 'ui/terminal.dart' as icon235;
-import 'ui/text.dart' as icon236;
-import 'ui/text_wrap.dart' as icon237;
-import 'ui/theme_auto.dart' as icon238;
-import 'ui/thumb_down.dart' as icon239;
-import 'ui/thumb_up.dart' as icon240;
-import 'ui/timeline.dart' as icon241;
-import 'ui/timer.dart' as icon242;
-import 'ui/tool.dart' as icon243;
-import 'ui/trash.dart' as icon244;
-import 'ui/underline.dart' as icon245;
-import 'ui/undo.dart' as icon246;
-import 'ui/unlock.dart' as icon247;
-import 'ui/upload.dart' as icon248;
-import 'ui/user.dart' as icon249;
-import 'ui/user_add.dart' as icon250;
-import 'ui/user_settings.dart' as icon251;
-import 'ui/user_voice.dart' as icon252;
-import 'ui/users.dart' as icon253;
-import 'ui/variable.dart' as icon254;
-import 'ui/video.dart' as icon255;
-import 'ui/volume.dart' as icon256;
-import 'ui/volume_off.dart' as icon257;
-import 'ui/warning_triangle.dart' as icon258;
-import 'ui/wifi.dart' as icon259;
-import 'ui/wifi_off.dart' as icon260;
-import 'ui/workflow.dart' as icon261;
-import 'ui/wrench.dart' as icon262;
-import 'ui/zoom_in.dart' as icon263;
-import 'ui/zoom_out.dart' as icon264;
+import 'ui/disable.dart' as icon97;
+import 'ui/download.dart' as icon98;
+import 'ui/drag_handle.dart' as icon99;
+import 'ui/edit.dart' as icon100;
+import 'ui/enable.dart' as icon101;
+import 'ui/error_circle.dart' as icon102;
+import 'ui/expand.dart' as icon103;
+import 'ui/external_link.dart' as icon104;
+import 'ui/eye.dart' as icon105;
+import 'ui/eye_off.dart' as icon106;
+import 'ui/file.dart' as icon107;
+import 'ui/file_audio.dart' as icon108;
+import 'ui/file_code.dart' as icon109;
+import 'ui/file_diff.dart' as icon110;
+import 'ui/file_download.dart' as icon111;
+import 'ui/file_image.dart' as icon112;
+import 'ui/file_pdf.dart' as icon113;
+import 'ui/file_signature.dart' as icon114;
+import 'ui/file_text.dart' as icon115;
+import 'ui/file_tree.dart' as icon116;
+import 'ui/file_upload.dart' as icon117;
+import 'ui/file_video.dart' as icon118;
+import 'ui/filter.dart' as icon119;
+import 'ui/filter_off.dart' as icon120;
+import 'ui/fingerprint.dart' as icon121;
+import 'ui/folder.dart' as icon122;
+import 'ui/folder_add.dart' as icon123;
+import 'ui/folder_lock.dart' as icon124;
+import 'ui/folder_open.dart' as icon125;
+import 'ui/fullscreen.dart' as icon126;
+import 'ui/fullscreen_exit.dart' as icon127;
+import 'ui/function.dart' as icon128;
+import 'ui/gauge.dart' as icon129;
+import 'ui/git_branch.dart' as icon130;
+import 'ui/git_commit.dart' as icon131;
+import 'ui/git_merge.dart' as icon132;
+import 'ui/globe.dart' as icon133;
+import 'ui/grid.dart' as icon134;
+import 'ui/hard_drive.dart' as icon135;
+import 'ui/heading.dart' as icon136;
+import 'ui/headphones.dart' as icon137;
+import 'ui/heart.dart' as icon138;
+import 'ui/help_circle.dart' as icon139;
+import 'ui/history.dart' as icon140;
+import 'ui/home.dart' as icon141;
+import 'ui/hook.dart' as icon142;
+import 'ui/hub.dart' as icon143;
+import 'ui/image.dart' as icon144;
+import 'ui/image_error.dart' as icon145;
+import 'ui/image_off.dart' as icon146;
+import 'ui/inbox.dart' as icon147;
+import 'ui/info_circle.dart' as icon148;
+import 'ui/italic.dart' as icon149;
+import 'ui/key.dart' as icon150;
+import 'ui/keyboard.dart' as icon151;
+import 'ui/keyboard_hide.dart' as icon152;
+import 'ui/keyring.dart' as icon153;
+import 'ui/language.dart' as icon154;
+import 'ui/laptop.dart' as icon155;
+import 'ui/layers.dart' as icon156;
+import 'ui/link.dart' as icon157;
+import 'ui/link_off.dart' as icon158;
+import 'ui/list.dart' as icon159;
+import 'ui/list_check.dart' as icon160;
+import 'ui/list_ordered.dart' as icon161;
+import 'ui/loading.dart' as icon162;
+import 'ui/lock.dart' as icon163;
+import 'ui/logs.dart' as icon164;
+import 'ui/map_pin.dart' as icon165;
+import 'ui/maximize.dart' as icon166;
+import 'ui/memory.dart' as icon167;
+import 'ui/menu.dart' as icon168;
+import 'ui/microphone.dart' as icon169;
+import 'ui/microphone_off.dart' as icon170;
+import 'ui/minimize.dart' as icon171;
+import 'ui/minus.dart' as icon172;
+import 'ui/minus_circle.dart' as icon173;
+import 'ui/monitor.dart' as icon174;
+import 'ui/moon.dart' as icon175;
+import 'ui/more_horizontal.dart' as icon176;
+import 'ui/more_vertical.dart' as icon177;
+import 'ui/network.dart' as icon178;
+import 'ui/package.dart' as icon179;
+import 'ui/page_first.dart' as icon180;
+import 'ui/page_jump.dart' as icon181;
+import 'ui/page_last.dart' as icon182;
+import 'ui/palette.dart' as icon183;
+import 'ui/paste.dart' as icon184;
+import 'ui/pause.dart' as icon185;
+import 'ui/pin.dart' as icon186;
+import 'ui/pin_off.dart' as icon187;
+import 'ui/play.dart' as icon188;
+import 'ui/plug.dart' as icon189;
+import 'ui/plug_off.dart' as icon190;
+import 'ui/plus_circle.dart' as icon191;
+import 'ui/power.dart' as icon192;
+import 'ui/puzzle.dart' as icon193;
+import 'ui/quote.dart' as icon194;
+import 'ui/radio_checked.dart' as icon195;
+import 'ui/radio_unchecked.dart' as icon196;
+import 'ui/redo.dart' as icon197;
+import 'ui/refresh.dart' as icon198;
+import 'ui/regex.dart' as icon199;
+import 'ui/replace.dart' as icon200;
+import 'ui/route.dart' as icon201;
+import 'ui/save.dart' as icon202;
+import 'ui/save_check.dart' as icon203;
+import 'ui/search.dart' as icon204;
+import 'ui/send.dart' as icon205;
+import 'ui/server.dart' as icon206;
+import 'ui/server_network.dart' as icon207;
+import 'ui/settings.dart' as icon208;
+import 'ui/share.dart' as icon209;
+import 'ui/shield.dart' as icon210;
+import 'ui/shield_check.dart' as icon211;
+import 'ui/shield_key.dart' as icon212;
+import 'ui/shield_lock.dart' as icon213;
+import 'ui/sidebar_left.dart' as icon214;
+import 'ui/sidebar_right.dart' as icon215;
+import 'ui/sign_in.dart' as icon216;
+import 'ui/sign_out.dart' as icon217;
+import 'ui/sliders.dart' as icon218;
+import 'ui/smartphone.dart' as icon219;
+import 'ui/sort.dart' as icon220;
+import 'ui/sort_ascending.dart' as icon221;
+import 'ui/sort_descending.dart' as icon222;
+import 'ui/sparkles.dart' as icon223;
+import 'ui/sparkles_off.dart' as icon224;
+import 'ui/split_view.dart' as icon225;
+import 'ui/star.dart' as icon226;
+import 'ui/steer.dart' as icon227;
+import 'ui/stop.dart' as icon228;
+import 'ui/stop_circle.dart' as icon229;
+import 'ui/strikethrough.dart' as icon230;
+import 'ui/sun.dart' as icon231;
+import 'ui/sync.dart' as icon232;
+import 'ui/table.dart' as icon233;
+import 'ui/tablet.dart' as icon234;
+import 'ui/tag.dart' as icon235;
+import 'ui/tags.dart' as icon236;
+import 'ui/terminal.dart' as icon237;
+import 'ui/text.dart' as icon238;
+import 'ui/text_wrap.dart' as icon239;
+import 'ui/theme_auto.dart' as icon240;
+import 'ui/thumb_down.dart' as icon241;
+import 'ui/thumb_up.dart' as icon242;
+import 'ui/timeline.dart' as icon243;
+import 'ui/timer.dart' as icon244;
+import 'ui/tool.dart' as icon245;
+import 'ui/trash.dart' as icon246;
+import 'ui/underline.dart' as icon247;
+import 'ui/undo.dart' as icon248;
+import 'ui/unlock.dart' as icon249;
+import 'ui/upload.dart' as icon250;
+import 'ui/user.dart' as icon251;
+import 'ui/user_add.dart' as icon252;
+import 'ui/user_settings.dart' as icon253;
+import 'ui/user_voice.dart' as icon254;
+import 'ui/users.dart' as icon255;
+import 'ui/variable.dart' as icon256;
+import 'ui/video.dart' as icon257;
+import 'ui/volume.dart' as icon258;
+import 'ui/volume_off.dart' as icon259;
+import 'ui/warning_triangle.dart' as icon260;
+import 'ui/wifi.dart' as icon261;
+import 'ui/wifi_off.dart' as icon262;
+import 'ui/workflow.dart' as icon263;
+import 'ui/wrench.dart' as icon264;
+import 'ui/zoom_in.dart' as icon265;
+import 'ui/zoom_out.dart' as icon266;
 
 const icons = <String, IconDefinition>{
   "brand:backplane": icon0.icon,
@@ -366,172 +368,174 @@ const icons = <String, IconDefinition>{
   "ui:dashboard": icon94.icon,
   "ui:database": icon95.icon,
   "ui:devices": icon96.icon,
-  "ui:download": icon97.icon,
-  "ui:drag-handle": icon98.icon,
-  "ui:edit": icon99.icon,
-  "ui:error-circle": icon100.icon,
-  "ui:expand": icon101.icon,
-  "ui:external-link": icon102.icon,
-  "ui:eye": icon103.icon,
-  "ui:eye-off": icon104.icon,
-  "ui:file": icon105.icon,
-  "ui:file-audio": icon106.icon,
-  "ui:file-code": icon107.icon,
-  "ui:file-diff": icon108.icon,
-  "ui:file-download": icon109.icon,
-  "ui:file-image": icon110.icon,
-  "ui:file-pdf": icon111.icon,
-  "ui:file-signature": icon112.icon,
-  "ui:file-text": icon113.icon,
-  "ui:file-tree": icon114.icon,
-  "ui:file-upload": icon115.icon,
-  "ui:file-video": icon116.icon,
-  "ui:filter": icon117.icon,
-  "ui:filter-off": icon118.icon,
-  "ui:fingerprint": icon119.icon,
-  "ui:folder": icon120.icon,
-  "ui:folder-add": icon121.icon,
-  "ui:folder-lock": icon122.icon,
-  "ui:folder-open": icon123.icon,
-  "ui:fullscreen": icon124.icon,
-  "ui:fullscreen-exit": icon125.icon,
-  "ui:function": icon126.icon,
-  "ui:gauge": icon127.icon,
-  "ui:git-branch": icon128.icon,
-  "ui:git-commit": icon129.icon,
-  "ui:git-merge": icon130.icon,
-  "ui:globe": icon131.icon,
-  "ui:grid": icon132.icon,
-  "ui:hard-drive": icon133.icon,
-  "ui:heading": icon134.icon,
-  "ui:headphones": icon135.icon,
-  "ui:heart": icon136.icon,
-  "ui:help-circle": icon137.icon,
-  "ui:history": icon138.icon,
-  "ui:home": icon139.icon,
-  "ui:hook": icon140.icon,
-  "ui:hub": icon141.icon,
-  "ui:image": icon142.icon,
-  "ui:image-error": icon143.icon,
-  "ui:image-off": icon144.icon,
-  "ui:inbox": icon145.icon,
-  "ui:info-circle": icon146.icon,
-  "ui:italic": icon147.icon,
-  "ui:key": icon148.icon,
-  "ui:keyboard": icon149.icon,
-  "ui:keyboard-hide": icon150.icon,
-  "ui:keyring": icon151.icon,
-  "ui:language": icon152.icon,
-  "ui:laptop": icon153.icon,
-  "ui:layers": icon154.icon,
-  "ui:link": icon155.icon,
-  "ui:link-off": icon156.icon,
-  "ui:list": icon157.icon,
-  "ui:list-check": icon158.icon,
-  "ui:list-ordered": icon159.icon,
-  "ui:loading": icon160.icon,
-  "ui:lock": icon161.icon,
-  "ui:logs": icon162.icon,
-  "ui:map-pin": icon163.icon,
-  "ui:maximize": icon164.icon,
-  "ui:memory": icon165.icon,
-  "ui:menu": icon166.icon,
-  "ui:microphone": icon167.icon,
-  "ui:microphone-off": icon168.icon,
-  "ui:minimize": icon169.icon,
-  "ui:minus": icon170.icon,
-  "ui:minus-circle": icon171.icon,
-  "ui:monitor": icon172.icon,
-  "ui:moon": icon173.icon,
-  "ui:more-horizontal": icon174.icon,
-  "ui:more-vertical": icon175.icon,
-  "ui:network": icon176.icon,
-  "ui:package": icon177.icon,
-  "ui:page-first": icon178.icon,
-  "ui:page-jump": icon179.icon,
-  "ui:page-last": icon180.icon,
-  "ui:palette": icon181.icon,
-  "ui:paste": icon182.icon,
-  "ui:pause": icon183.icon,
-  "ui:pin": icon184.icon,
-  "ui:pin-off": icon185.icon,
-  "ui:play": icon186.icon,
-  "ui:plug": icon187.icon,
-  "ui:plug-off": icon188.icon,
-  "ui:plus-circle": icon189.icon,
-  "ui:power": icon190.icon,
-  "ui:puzzle": icon191.icon,
-  "ui:quote": icon192.icon,
-  "ui:radio-checked": icon193.icon,
-  "ui:radio-unchecked": icon194.icon,
-  "ui:redo": icon195.icon,
-  "ui:refresh": icon196.icon,
-  "ui:regex": icon197.icon,
-  "ui:replace": icon198.icon,
-  "ui:route": icon199.icon,
-  "ui:save": icon200.icon,
-  "ui:save-check": icon201.icon,
-  "ui:search": icon202.icon,
-  "ui:send": icon203.icon,
-  "ui:server": icon204.icon,
-  "ui:server-network": icon205.icon,
-  "ui:settings": icon206.icon,
-  "ui:share": icon207.icon,
-  "ui:shield": icon208.icon,
-  "ui:shield-check": icon209.icon,
-  "ui:shield-key": icon210.icon,
-  "ui:shield-lock": icon211.icon,
-  "ui:sidebar-left": icon212.icon,
-  "ui:sidebar-right": icon213.icon,
-  "ui:sign-in": icon214.icon,
-  "ui:sign-out": icon215.icon,
-  "ui:sliders": icon216.icon,
-  "ui:smartphone": icon217.icon,
-  "ui:sort": icon218.icon,
-  "ui:sort-ascending": icon219.icon,
-  "ui:sort-descending": icon220.icon,
-  "ui:sparkles": icon221.icon,
-  "ui:sparkles-off": icon222.icon,
-  "ui:split-view": icon223.icon,
-  "ui:star": icon224.icon,
-  "ui:steer": icon225.icon,
-  "ui:stop": icon226.icon,
-  "ui:stop-circle": icon227.icon,
-  "ui:strikethrough": icon228.icon,
-  "ui:sun": icon229.icon,
-  "ui:sync": icon230.icon,
-  "ui:table": icon231.icon,
-  "ui:tablet": icon232.icon,
-  "ui:tag": icon233.icon,
-  "ui:tags": icon234.icon,
-  "ui:terminal": icon235.icon,
-  "ui:text": icon236.icon,
-  "ui:text-wrap": icon237.icon,
-  "ui:theme-auto": icon238.icon,
-  "ui:thumb-down": icon239.icon,
-  "ui:thumb-up": icon240.icon,
-  "ui:timeline": icon241.icon,
-  "ui:timer": icon242.icon,
-  "ui:tool": icon243.icon,
-  "ui:trash": icon244.icon,
-  "ui:underline": icon245.icon,
-  "ui:undo": icon246.icon,
-  "ui:unlock": icon247.icon,
-  "ui:upload": icon248.icon,
-  "ui:user": icon249.icon,
-  "ui:user-add": icon250.icon,
-  "ui:user-settings": icon251.icon,
-  "ui:user-voice": icon252.icon,
-  "ui:users": icon253.icon,
-  "ui:variable": icon254.icon,
-  "ui:video": icon255.icon,
-  "ui:volume": icon256.icon,
-  "ui:volume-off": icon257.icon,
-  "ui:warning-triangle": icon258.icon,
-  "ui:wifi": icon259.icon,
-  "ui:wifi-off": icon260.icon,
-  "ui:workflow": icon261.icon,
-  "ui:wrench": icon262.icon,
-  "ui:zoom-in": icon263.icon,
-  "ui:zoom-out": icon264.icon,
+  "ui:disable": icon97.icon,
+  "ui:download": icon98.icon,
+  "ui:drag-handle": icon99.icon,
+  "ui:edit": icon100.icon,
+  "ui:enable": icon101.icon,
+  "ui:error-circle": icon102.icon,
+  "ui:expand": icon103.icon,
+  "ui:external-link": icon104.icon,
+  "ui:eye": icon105.icon,
+  "ui:eye-off": icon106.icon,
+  "ui:file": icon107.icon,
+  "ui:file-audio": icon108.icon,
+  "ui:file-code": icon109.icon,
+  "ui:file-diff": icon110.icon,
+  "ui:file-download": icon111.icon,
+  "ui:file-image": icon112.icon,
+  "ui:file-pdf": icon113.icon,
+  "ui:file-signature": icon114.icon,
+  "ui:file-text": icon115.icon,
+  "ui:file-tree": icon116.icon,
+  "ui:file-upload": icon117.icon,
+  "ui:file-video": icon118.icon,
+  "ui:filter": icon119.icon,
+  "ui:filter-off": icon120.icon,
+  "ui:fingerprint": icon121.icon,
+  "ui:folder": icon122.icon,
+  "ui:folder-add": icon123.icon,
+  "ui:folder-lock": icon124.icon,
+  "ui:folder-open": icon125.icon,
+  "ui:fullscreen": icon126.icon,
+  "ui:fullscreen-exit": icon127.icon,
+  "ui:function": icon128.icon,
+  "ui:gauge": icon129.icon,
+  "ui:git-branch": icon130.icon,
+  "ui:git-commit": icon131.icon,
+  "ui:git-merge": icon132.icon,
+  "ui:globe": icon133.icon,
+  "ui:grid": icon134.icon,
+  "ui:hard-drive": icon135.icon,
+  "ui:heading": icon136.icon,
+  "ui:headphones": icon137.icon,
+  "ui:heart": icon138.icon,
+  "ui:help-circle": icon139.icon,
+  "ui:history": icon140.icon,
+  "ui:home": icon141.icon,
+  "ui:hook": icon142.icon,
+  "ui:hub": icon143.icon,
+  "ui:image": icon144.icon,
+  "ui:image-error": icon145.icon,
+  "ui:image-off": icon146.icon,
+  "ui:inbox": icon147.icon,
+  "ui:info-circle": icon148.icon,
+  "ui:italic": icon149.icon,
+  "ui:key": icon150.icon,
+  "ui:keyboard": icon151.icon,
+  "ui:keyboard-hide": icon152.icon,
+  "ui:keyring": icon153.icon,
+  "ui:language": icon154.icon,
+  "ui:laptop": icon155.icon,
+  "ui:layers": icon156.icon,
+  "ui:link": icon157.icon,
+  "ui:link-off": icon158.icon,
+  "ui:list": icon159.icon,
+  "ui:list-check": icon160.icon,
+  "ui:list-ordered": icon161.icon,
+  "ui:loading": icon162.icon,
+  "ui:lock": icon163.icon,
+  "ui:logs": icon164.icon,
+  "ui:map-pin": icon165.icon,
+  "ui:maximize": icon166.icon,
+  "ui:memory": icon167.icon,
+  "ui:menu": icon168.icon,
+  "ui:microphone": icon169.icon,
+  "ui:microphone-off": icon170.icon,
+  "ui:minimize": icon171.icon,
+  "ui:minus": icon172.icon,
+  "ui:minus-circle": icon173.icon,
+  "ui:monitor": icon174.icon,
+  "ui:moon": icon175.icon,
+  "ui:more-horizontal": icon176.icon,
+  "ui:more-vertical": icon177.icon,
+  "ui:network": icon178.icon,
+  "ui:package": icon179.icon,
+  "ui:page-first": icon180.icon,
+  "ui:page-jump": icon181.icon,
+  "ui:page-last": icon182.icon,
+  "ui:palette": icon183.icon,
+  "ui:paste": icon184.icon,
+  "ui:pause": icon185.icon,
+  "ui:pin": icon186.icon,
+  "ui:pin-off": icon187.icon,
+  "ui:play": icon188.icon,
+  "ui:plug": icon189.icon,
+  "ui:plug-off": icon190.icon,
+  "ui:plus-circle": icon191.icon,
+  "ui:power": icon192.icon,
+  "ui:puzzle": icon193.icon,
+  "ui:quote": icon194.icon,
+  "ui:radio-checked": icon195.icon,
+  "ui:radio-unchecked": icon196.icon,
+  "ui:redo": icon197.icon,
+  "ui:refresh": icon198.icon,
+  "ui:regex": icon199.icon,
+  "ui:replace": icon200.icon,
+  "ui:route": icon201.icon,
+  "ui:save": icon202.icon,
+  "ui:save-check": icon203.icon,
+  "ui:search": icon204.icon,
+  "ui:send": icon205.icon,
+  "ui:server": icon206.icon,
+  "ui:server-network": icon207.icon,
+  "ui:settings": icon208.icon,
+  "ui:share": icon209.icon,
+  "ui:shield": icon210.icon,
+  "ui:shield-check": icon211.icon,
+  "ui:shield-key": icon212.icon,
+  "ui:shield-lock": icon213.icon,
+  "ui:sidebar-left": icon214.icon,
+  "ui:sidebar-right": icon215.icon,
+  "ui:sign-in": icon216.icon,
+  "ui:sign-out": icon217.icon,
+  "ui:sliders": icon218.icon,
+  "ui:smartphone": icon219.icon,
+  "ui:sort": icon220.icon,
+  "ui:sort-ascending": icon221.icon,
+  "ui:sort-descending": icon222.icon,
+  "ui:sparkles": icon223.icon,
+  "ui:sparkles-off": icon224.icon,
+  "ui:split-view": icon225.icon,
+  "ui:star": icon226.icon,
+  "ui:steer": icon227.icon,
+  "ui:stop": icon228.icon,
+  "ui:stop-circle": icon229.icon,
+  "ui:strikethrough": icon230.icon,
+  "ui:sun": icon231.icon,
+  "ui:sync": icon232.icon,
+  "ui:table": icon233.icon,
+  "ui:tablet": icon234.icon,
+  "ui:tag": icon235.icon,
+  "ui:tags": icon236.icon,
+  "ui:terminal": icon237.icon,
+  "ui:text": icon238.icon,
+  "ui:text-wrap": icon239.icon,
+  "ui:theme-auto": icon240.icon,
+  "ui:thumb-down": icon241.icon,
+  "ui:thumb-up": icon242.icon,
+  "ui:timeline": icon243.icon,
+  "ui:timer": icon244.icon,
+  "ui:tool": icon245.icon,
+  "ui:trash": icon246.icon,
+  "ui:underline": icon247.icon,
+  "ui:undo": icon248.icon,
+  "ui:unlock": icon249.icon,
+  "ui:upload": icon250.icon,
+  "ui:user": icon251.icon,
+  "ui:user-add": icon252.icon,
+  "ui:user-settings": icon253.icon,
+  "ui:user-voice": icon254.icon,
+  "ui:users": icon255.icon,
+  "ui:variable": icon256.icon,
+  "ui:video": icon257.icon,
+  "ui:volume": icon258.icon,
+  "ui:volume-off": icon259.icon,
+  "ui:warning-triangle": icon260.icon,
+  "ui:wifi": icon261.icon,
+  "ui:wifi-off": icon262.icon,
+  "ui:workflow": icon263.icon,
+  "ui:wrench": icon264.icon,
+  "ui:zoom-in": icon265.icon,
+  "ui:zoom-out": icon266.icon,
 };

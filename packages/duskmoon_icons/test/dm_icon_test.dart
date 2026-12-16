@@ -87,6 +87,38 @@ void main() {
     expect(resolveDmIcon('toString'), isNull);
   });
 
+  test('enable and disable resolve distinct actions in both variants', () {
+    for (final (name, outline, solid, role) in const [
+      ('enable', DmIcons.enable, DmIcons.enableSolid, DmIconRoles.actionEnable),
+      (
+        'disable',
+        DmIcons.disable,
+        DmIcons.disableSolid,
+        DmIconRoles.actionDisable
+      ),
+    ]) {
+      expect(outline.id, 'ui:$name');
+      expect(outline.variant, 'outline');
+      expect(solid.id, outline.id);
+      expect(solid.variant, 'solid');
+      expect(role.data, same(outline.data));
+      expect(role.mirrorInRtl, isFalse);
+      for (final key in [
+        name,
+        'ui:$name',
+        'action.$name',
+        'role:action.$name'
+      ]) {
+        final ref = resolveDmIcon(key)!;
+        expect(ref.data, same(outline.data));
+        expect(ref.mirrorInRtl, isFalse);
+        expect(resolveDmIcon(key, variant: 'solid')?.data, same(solid.data));
+      }
+    }
+    expect(DmIcons.enable.data.svg, isNot(DmIcons.disable.data.svg));
+    expect(DmIcons.enableSolid.data.svg, isNot(DmIcons.disableSolid.data.svg));
+  });
+
   testWidgets('brand lockup retains its aspect ratio and does not mirror',
       (tester) async {
     const ref = DmBrandIcons.duskmoonLockup;

@@ -12,8 +12,12 @@ const roles = <String, IconReference>{
       IconReference(target: "ui:copy", variant: "outline", direction: "none"),
   "action.delete":
       IconReference(target: "ui:trash", variant: "outline", direction: "none"),
+  "action.disable": IconReference(
+      target: "ui:disable", variant: "outline", direction: "none"),
   "action.edit":
       IconReference(target: "ui:edit", variant: "outline", direction: "none"),
+  "action.enable":
+      IconReference(target: "ui:enable", variant: "outline", direction: "none"),
   "action.paste":
       IconReference(target: "ui:paste", variant: "outline", direction: "none"),
   "action.refresh": IconReference(

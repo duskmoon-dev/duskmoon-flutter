@@ -1,10 +1,10 @@
 {
   "repository": "duskmoon-dev/design",
   "catalogVersion": "0.1.0-draft",
-  "sourceCommit": "28a018ab8b91285c88386b6d6ead0ca94bdf260e",
-  "contentHash": "36080f99ec8abf385876892f6a2c874b495cfeeb290c4941df937d949b02629a",
-  "sourceHash": "1e828787a816be6670bd2940ab00fd2c1ba74c6872f3862bce5b505984a950a4",
-  "uiCount": 241,
+  "sourceCommit": "58a6230bfbcac636f45a230def8d8a8e9dc05f70",
+  "contentHash": "47a51cdfa98b36842c1bdd48b821a012d61e1349d7c3bf40c526e379076eeb85",
+  "sourceHash": "1729a912e8c3f58a881fab56d2aee22b18dfe5746614ea114e59b1ca63067115",
+  "uiCount": 243,
   "brandAssetCount": 24,
-  "variantCount": 354
+  "variantCount": 358
 }
