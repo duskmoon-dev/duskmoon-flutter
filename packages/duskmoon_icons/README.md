@@ -26,25 +26,34 @@ registry retains the complete catalog and should be used only where needed.
 
 ## Source and reproducibility
 
-Run `bun run tool/sync_design_icons.ts ../design` at the Flutter workspace root
-after generating the design repository. `--check` verifies byte-level drift.
-The sync verifies upstream manifest hashes, applies the workspace Dart formatter, and copies generated Dart. It
-derives static reference constants from the same manifest. Geometry is never
-hand-written into widgets. `lib/src/design_icons_source.json` records source and
-content hashes. The separate theme-token sync remains independent.
+The Flutter workspace owns all Dart generation in `tool/icons/dart.ts`. The
+shared reader in a trusted `duskmoon-dev/design` checkout validates the original
+SVG files, YAML metadata, roles and aliases under `icons/`. It does not need any
+generated design files. Application builds use the checked-in Flutter package
+and need neither a sibling checkout nor Bun.
 
-For a reproducible review candidate, add `--commit FULL_SHA` using the exact
-design commit, and repeat that flag with `--check`. Pinned synchronization requires
-the design checkout's HEAD to equal the full SHA, a clean checkout including
-untracked files, and the manifest from that commit to match the working copy.
-Only then is `sourceCommit` recorded in the source metadata. This does not
-regenerate artwork or alter upstream geometry.
+Install the design reader's dependencies once, then generate from this workspace
+with Bun and the Dart formatter on `PATH`.
 
-Without `--commit`, the development default still accepts local working-tree
-candidates and omits `sourceCommit`. Running an unpinned sync intentionally
-removes any previous commit claim; use the same `--commit` value when checking a
-pinned snapshot. Branch names, tags, abbreviated SHAs, and dirty source checkouts
-are not accepted as commit pins.
+```sh
+(cd ../design && bun install --frozen-lockfile)
+sha=$(git -C ../design rev-parse HEAD)
+bun run tool/sync_design_icons.ts ../design --commit "$sha"
+bun run tool/sync_design_icons.ts ../design --commit "$sha" --check
+bun test tool/icons/dart.test.ts
+```
+
+The generator emits individual Dart definitions, typed references, roles,
+aliases and a separate registry. `--check` verifies byte-level drift and stale
+files without writing to the package. `lib/src/design_icons_source.json` records
+source and content hashes. Theme-token generation is independent.
+
+Pinned generation requires the exact full design commit and a clean checkout,
+including untracked files. The generator verifies these before loading the
+reader. Omit `--commit` for a working-tree preview or use `melos run codegen:icons`.
+An unpinned run removes any previous `sourceCommit` claim. Use the same pin when
+checking a pinned snapshot. The generator test uses `../design` by default.
+Set `DESIGN_ROOT` for a different checkout.
 
 ## Compatibility rollout
 

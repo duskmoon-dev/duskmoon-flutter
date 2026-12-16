@@ -16,5 +16,5 @@ is set for this package.
 
 The Flutter repository's existing code policy remains in place. No existing
 repository license file has been changed. See [README.md](README.md) for the
-source manifest, reproducible generation, and technical preview scope. Publishing
+source metadata, reproducible generation, and technical preview scope. Publishing
 requires a separate owner decision after artwork and policy review.

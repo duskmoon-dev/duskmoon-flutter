@@ -51,5 +51,5 @@ melos:
       description: "Sync generated theme tokens from the sibling design repository"
       run: bun run tool/sync_design_tokens.ts
     codegen:icons:
-      description: "Sync original icon definitions from the sibling design repository"
+      description: "Generate duskmoon_icons from the sibling design SVG and YAML sources"
       run: bun run tool/sync_design_icons.ts
