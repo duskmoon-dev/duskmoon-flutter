@@ -1,4 +1,5 @@
 import 'package:duskmoon_widgets/duskmoon_widgets.dart';
+import 'package:duskmoon_icons/duskmoon_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,40 @@ import 'helpers/chat_test_harness.dart';
 
 void main() {
   group('DmChatInput', () {
+    testWidgets('idle action accepts a widget glyph and preserves its callback',
+        (tester) async {
+      var invoked = false;
+      await pumpThemed(
+        tester,
+        DmChatInput(
+          onSend: (_, _) {},
+          idleActionIconWidget: const DmIcon(DmIcons.microphone),
+          idleActionTooltip: 'Record',
+          onIdleAction: () => invoked = true,
+        ),
+      );
+      await tester.tap(find.byTooltip('Record'));
+      expect(invoked, isTrue);
+      expect(
+          find.byWidgetPredicate((widget) =>
+              widget is DmIcon && widget.icon.id == 'ui:microphone'),
+          findsOneWidget);
+    });
+
+    testWidgets('explicit legacy idle action still uses its font glyph',
+        (tester) async {
+      await pumpThemed(
+        tester,
+        DmChatInput(
+          onSend: (_, _) {},
+          idleActionIcon: Icons.mic,
+          idleActionTooltip: 'Record',
+          onIdleAction: () {},
+        ),
+      );
+      expect(find.byIcon(Icons.mic), findsOneWidget);
+    });
+
     testWidgets('uses markdown input with an upward send control', (
       tester,
     ) async {
@@ -16,7 +51,10 @@ void main() {
       );
 
       expect(find.byType(DmMarkdownInput), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
+      expect(
+          find.byWidgetPredicate(
+              (widget) => widget is DmIcon && widget.icon.id == 'ui:arrow-up'),
+          findsOneWidget);
       expect(find.byIcon(Icons.send), findsNothing);
     });
 
@@ -29,7 +67,8 @@ void main() {
       );
 
       var sendButton = tester.widget<IconButton>(
-        find.widgetWithIcon(IconButton, Icons.arrow_upward),
+        find.byWidgetPredicate(
+            (widget) => widget is IconButton && widget.tooltip == 'Send'),
       );
       expect(sendButton.onPressed, isNull);
 
@@ -37,7 +76,8 @@ void main() {
       await tester.pump();
 
       sendButton = tester.widget<IconButton>(
-        find.widgetWithIcon(IconButton, Icons.arrow_upward),
+        find.byWidgetPredicate(
+            (widget) => widget is IconButton && widget.tooltip == 'Send'),
       );
       expect(sendButton.onPressed, isNotNull);
     });

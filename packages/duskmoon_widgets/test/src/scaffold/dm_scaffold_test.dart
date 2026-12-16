@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:duskmoon_widgets/duskmoon_widgets.dart';
+import 'package:duskmoon_icons/duskmoon_icons.dart';
 
 void main() {
   group('DmScaffold', () {
@@ -10,6 +11,53 @@ void main() {
       const NavigationDestination(
           icon: Icon(Icons.settings), label: 'Settings'),
     ];
+
+    testWidgets('omitted and explicit historical font defaults stay distinct',
+        (tester) async {
+      tester.view.physicalSize = const Size(1200, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      Widget app({IconData? legacy, Widget? glyph}) => MaterialApp(
+            home: DmScaffold(
+              destinations: destinations,
+              showCollapseToggle: true,
+              isExtendedOverride: false,
+              expandIcon: legacy,
+              expandIconWidget: glyph,
+              body: (_) => const Text('Body'),
+            ),
+          );
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+      expect(
+          find.byWidgetPredicate((widget) =>
+              widget is DmIcon && widget.icon.id == 'ui:chevron-right'),
+          findsOneWidget);
+      expect(find.byIcon(Icons.chevron_right), findsNothing);
+
+      await tester.pumpWidget(app(legacy: Icons.chevron_right));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+
+      await tester.pumpWidget(app(glyph: const DmIcon(DmIcons.sidebarRight)));
+      await tester.pumpAndSettle();
+      expect(
+          find.byWidgetPredicate((widget) =>
+              widget is DmIcon && widget.icon.id == 'ui:sidebar-right'),
+          findsOneWidget);
+    });
+
+    test('ambiguous legacy and widget inputs are rejected', () {
+      expect(
+        () => DmScaffold(
+          destinations: destinations,
+          expandIcon: Icons.chevron_right,
+          expandIconWidget: const DmIcon(DmIcons.chevronRight),
+        ),
+        throwsAssertionError,
+      );
+    });
 
     testWidgets('renders with destinations without throwing', (tester) async {
       await tester.pumpWidget(

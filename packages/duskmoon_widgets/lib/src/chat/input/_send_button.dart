@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:duskmoon_icons/duskmoon_icons.dart';
 
 /// Toggles between Send, Stop, and optional idle action based on [isStreaming]
 /// and [enabled].
@@ -10,15 +11,17 @@ class SendButton extends StatelessWidget {
     required this.onStop,
     required this.enabled,
     this.idleIcon,
+    this.idleIconWidget,
     this.idleTooltip,
     this.onIdlePressed,
-  });
+  }) : assert(idleIcon == null || idleIconWidget == null);
 
   final bool isStreaming;
   final VoidCallback onSend;
   final VoidCallback onStop;
   final bool enabled;
   final IconData? idleIcon;
+  final Widget? idleIconWidget;
   final String? idleTooltip;
   final VoidCallback? onIdlePressed;
 
@@ -41,10 +44,12 @@ class SendButton extends StatelessWidget {
           disabledForegroundColor: colorScheme.onSurfaceVariant,
         ),
         onPressed: onStop,
-        icon: const Icon(Icons.stop, size: 18),
+        icon: const DmIcon(DmIcons.stopSolid, size: 18),
       );
     }
-    if (!enabled && onIdlePressed != null && idleIcon != null) {
+    if (!enabled &&
+        onIdlePressed != null &&
+        (idleIcon != null || idleIconWidget != null)) {
       return IconButton.filled(
         tooltip: idleTooltip,
         style: IconButton.styleFrom(
@@ -56,7 +61,7 @@ class SendButton extends StatelessWidget {
           foregroundColor: colorScheme.onPrimary,
         ),
         onPressed: onIdlePressed,
-        icon: Icon(idleIcon, size: 19),
+        icon: idleIconWidget ?? Icon(idleIcon, size: 19),
       );
     }
     return IconButton.filled(
@@ -73,7 +78,7 @@ class SendButton extends StatelessWidget {
             colorScheme.onSurfaceVariant.withValues(alpha: 0.45),
       ),
       onPressed: enabled ? onSend : null,
-      icon: const Icon(Icons.arrow_upward, size: 19),
+      icon: const DmIcon(DmIcons.arrowUp, size: 19),
     );
   }
 }

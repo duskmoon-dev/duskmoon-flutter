@@ -3,6 +3,7 @@
 /// Import this single library to access all DuskMoon UI components.
 library;
 
+export 'package:duskmoon_icons/duskmoon_icons.dart';
 export 'package:duskmoon_theme/duskmoon_theme.dart';
 export 'package:duskmoon_theme_bloc/duskmoon_theme_bloc.dart';
 export 'package:duskmoon_widgets/duskmoon_widgets.dart';

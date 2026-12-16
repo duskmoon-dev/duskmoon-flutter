@@ -6,6 +6,7 @@ environment:
   flutter: ">=3.50.0"
 
 workspace:
+  - packages/duskmoon_icons
   - packages/duskmoon_theme
   - packages/duskmoon_theme_bloc
   - packages/duskmoon_widgets
@@ -49,3 +50,6 @@ melos:
     codegen:
       description: "Sync generated theme tokens from the sibling design repository"
       run: bun run tool/sync_design_tokens.ts
+    codegen:icons:
+      description: "Generate duskmoon_icons from the sibling design SVG and YAML sources"
+      run: bun run tool/sync_design_icons.ts

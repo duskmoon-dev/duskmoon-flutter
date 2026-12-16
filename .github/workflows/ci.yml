@@ -14,6 +14,41 @@ permissions:
   contents: read
 
 jobs:
+  icons:
+    name: Rebuild icons from the pinned design sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: design
+        name: Read the design commit
+        run: |
+          sha=$(jq -er '.sourceCommit | select(test("^[0-9a-f]{40}$"))' packages/duskmoon_icons/lib/src/design_icons_source.json)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: duskmoon-dev/design
+          ref: ${{ steps.design.outputs.sha }}
+          path: .design
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.0
+      - name: Install design reader dependencies
+        working-directory: .design
+        run: bun install --frozen-lockfile
+      - name: Check SVG and YAML generation
+        env:
+          DESIGN_ROOT: .design
+          DESIGN_SHA: ${{ steps.design.outputs.sha }}
+        run: |
+          bun test tool/icons/dart.test.ts
+          bun run tool/sync_design_icons.ts "$DESIGN_ROOT" --commit "$DESIGN_SHA" --check
+
   format:
     name: Format
     runs-on: ubuntu-latest

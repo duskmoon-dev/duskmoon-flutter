@@ -121,11 +121,16 @@ class DmScaffold extends StatelessWidget {
   /// Called when the rail footer requests an extension change.
   final void Function(bool isExtended)? onExtendedChange;
 
-  /// Icon displayed by the footer when the rail is extended.
-  final IconData collapseIcon;
+  /// Legacy footer glyph. Explicit values retain their font renderer.
+  IconData get collapseIcon => _collapseIcon ?? Icons.chevron_left;
+  IconData get expandIcon => _expandIcon ?? Icons.chevron_right;
+  final IconData? _collapseIcon;
+  final IconData? _expandIcon;
 
-  /// Icon displayed by the footer when the rail is collapsed.
-  final IconData expandIcon;
+  /// Custom glyph slots, mutually exclusive with their legacy IconData inputs.
+  /// Omitting both inputs selects the original Duskmoon glyph.
+  final Widget? collapseIconWidget;
+  final Widget? expandIconWidget;
 
   /// Creates a responsive scaffold with adaptive navigation.
   const DmScaffold({
@@ -174,9 +179,14 @@ class DmScaffold extends StatelessWidget {
     this.showCollapseToggle = false,
     this.isExtendedOverride,
     this.onExtendedChange,
-    this.collapseIcon = Icons.chevron_left,
-    this.expandIcon = Icons.chevron_right,
-  });
+    IconData? collapseIcon,
+    IconData? expandIcon,
+    this.collapseIconWidget,
+    this.expandIconWidget,
+  })  : _collapseIcon = collapseIcon,
+        _expandIcon = expandIcon,
+        assert(collapseIcon == null || collapseIconWidget == null),
+        assert(expandIcon == null || expandIconWidget == null);
 
   @override
   Widget build(BuildContext context) {
@@ -224,8 +234,10 @@ class DmScaffold extends StatelessWidget {
       showCollapseToggle: showCollapseToggle,
       isExtendedOverride: isExtendedOverride,
       onExtendedChange: onExtendedChange,
-      collapseIcon: collapseIcon,
-      expandIcon: expandIcon,
+      collapseIcon: _collapseIcon,
+      expandIcon: _expandIcon,
+      collapseIconWidget: collapseIconWidget,
+      expandIconWidget: expandIconWidget,
     );
   }
 }

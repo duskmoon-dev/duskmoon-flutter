@@ -21,6 +21,7 @@ dependencies:
   flutter:
     sdk: flutter
   duskmoon_theme: ^2.4.0
+  duskmoon_icons: ^0.1.0-dev.1
   duskmoon_code_engine: ^2.4.0
   duskmoon_adaptive_scaffold: ^2.4.0
   duskmoon_mermaid_renderer: ^2.4.0

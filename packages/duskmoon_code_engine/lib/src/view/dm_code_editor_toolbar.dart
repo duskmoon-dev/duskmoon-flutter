@@ -72,7 +72,7 @@ class DmCodeEditorToolbar extends StatelessWidget {
                   const Spacer(),
                 for (final action in actions)
                   IconButton(
-                    icon: Icon(action.icon, size: 18),
+                    icon: action.iconWidget ?? Icon(action.icon, size: 18),
                     tooltip: action.tooltip,
                     onPressed: (action.isEnabled?.call() ?? true)
                         ? action.onPressed

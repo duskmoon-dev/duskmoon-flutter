@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:duskmoon_icons/duskmoon_icons.dart';
 
 import 'adaptive_layout.dart';
 import 'breakpoints.dart';
@@ -99,14 +100,20 @@ class DmAdaptiveScaffold extends StatefulWidget {
     this.onNavigationVisibleChange,
     this.navigationRestoreInHeader = false,
     this.showCollapseToggle = false,
-    this.collapseIcon = Icons.chevron_left,
-    this.expandIcon = Icons.chevron_right,
+    IconData? collapseIcon,
+    IconData? expandIcon,
+    this.collapseIconWidget,
+    this.expandIconWidget,
     this.duoScreenPolicy = DuoScreenPolicy.splitBody,
     this.duoScreenRole = DuoScreenRole.single,
     @Deprecated('Use duoScreenRole instead. Values greater than 0 map to '
         'DuoScreenRole.secondary. Will be removed in 2.0.0.')
     this.displayId = 0,
-  }) : assert(
+  })  : _collapseIcon = collapseIcon,
+        _expandIcon = expandIcon,
+        assert(collapseIcon == null || collapseIconWidget == null),
+        assert(expandIcon == null || expandIconWidget == null),
+        assert(
           destinations.length >= 2,
           'At least two destinations are required',
         );
@@ -175,8 +182,16 @@ class DmAdaptiveScaffold extends StatefulWidget {
   final bool navigationRestoreInHeader;
 
   final bool showCollapseToggle;
-  final IconData collapseIcon;
-  final IconData expandIcon;
+
+  /// Legacy accessors preserve existing caller code and explicit font glyphs.
+  IconData get collapseIcon => _collapseIcon ?? Icons.chevron_left;
+  IconData get expandIcon => _expandIcon ?? Icons.chevron_right;
+  final IconData? _collapseIcon;
+  final IconData? _expandIcon;
+
+  /// Optional widget glyphs. Do not pass the corresponding legacy IconData too.
+  final Widget? collapseIconWidget;
+  final Widget? expandIconWidget;
 
   /// Distribution of body, secondary body and navigation across screens.
   /// Navigation remains local when no separating feature or companion exists.
@@ -380,10 +395,19 @@ class _DmAdaptiveScaffoldState extends State<DmAdaptiveScaffold> {
   }
 
   Widget _buildToggleButton(bool isExtended) {
+    final custom =
+        isExtended ? widget.collapseIconWidget : widget.expandIconWidget;
+    final legacy = isExtended ? widget._collapseIcon : widget._expandIcon;
     return IconButton(
       tooltip: isExtended ? 'Collapse navigation' : 'Expand navigation',
       constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-      icon: Icon(isExtended ? widget.collapseIcon : widget.expandIcon),
+      icon: custom ??
+          (legacy != null
+              ? Icon(legacy)
+              : DmIcon(
+                  isExtended ? DmIcons.chevronLeft : DmIcons.chevronRight,
+                  mirrorInRtl: true,
+                )),
       onPressed: () {
         if (widget.isExtendedOverride == null) {
           setState(() => _isExtended = !isExtended);
