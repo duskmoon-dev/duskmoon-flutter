@@ -1,4 +1,4 @@
-## Unreleased
+## 2.5.1
 
 - Embed credit and license notices in the original UI SVGs and record the
   UI artwork license in the design source manifest. Rendering is unchanged.

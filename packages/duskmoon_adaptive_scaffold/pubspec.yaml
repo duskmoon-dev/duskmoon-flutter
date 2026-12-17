@@ -1,6 +1,6 @@
 name: duskmoon_adaptive_scaffold
 description: Adaptive scaffold widgets for DuskMoon Design System, forked from flutter_adaptive_scaffold.
-version: 2.5.0
+version: 2.5.1
 homepage: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 repository: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 issue_tracker: https://github.com/duskmoon-dev/flutter_duskmoon_ui/issues
@@ -17,7 +17,7 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
-  duskmoon_icons: ^2.5.0
+  duskmoon_icons: ^2.5.1
   flutter:
     sdk: flutter
 

@@ -1,6 +1,6 @@
 name: duskmoon_theme_bloc
 description: BLoC for DuskMoon theme persistence (theme name + mode)
-version: 2.5.0
+version: 2.5.1
 homepage: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 repository: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 issue_tracker: https://github.com/duskmoon-dev/flutter_duskmoon_ui/issues
@@ -19,7 +19,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  duskmoon_theme: ^2.5.0
+  duskmoon_theme: ^2.5.1
   bloc: ^9.2.2
   flutter_bloc: ^9.1.2
   equatable: ^3.0.0
