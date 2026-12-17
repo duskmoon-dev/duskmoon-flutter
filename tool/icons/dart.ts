@@ -24,6 +24,7 @@ export type Catalog = {
   catalogVersion: string;
   contentHash: string;
   sourceHash: string;
+  uiArtworkLicense: Readonly<{ spdx: string; url: string; credit: string; source: string }>;
   icons: readonly Icon[];
   aliases: References;
   roles: References;
@@ -117,11 +118,25 @@ function staticRefs({ icons, roles }: Catalog): string {
 }
 
 export function generateDart(catalog: Catalog): Map<string, string> {
-  const { icons, aliases, roles } = catalog;
+  const { icons, aliases, roles, uiArtworkLicense } = catalog;
   if (catalog.schemaVersion !== 1 || !icons.length) throw new Error('Unsupported or empty design catalog');
+  if (uiArtworkLicense?.spdx !== 'CC-BY-NC-ND-4.0') {
+    throw new Error('Missing or unexpected design UI artwork license');
+  }
+  const { spdx, credit, source, url } = uiArtworkLicense;
+  const notices = ['SPDX-License-Identifier: ' + spdx, credit, source, url];
   const files = new Map<string, string>();
   const write = (file: string, text: string) => files.set('generated/' + file, banner + text);
-  for (const icon of icons) write(pathFor(icon.id), definition(icon));
+  for (const icon of icons) {
+    if (icon.id.startsWith('ui:')) {
+      for (const [name, { svg }] of Object.entries(icon.variants)) {
+        if (!notices.every(value => value && svg.includes(value))) {
+          throw new Error(`Missing UI artwork notice on ${icon.id}/${name}`);
+        }
+      }
+    }
+    write(pathFor(icon.id), definition(icon));
+  }
   write('icon_definition.dart', dartTypes);
   const ids = icons.map(icon => `  ${camel(icon.id)}(${literal(icon.id)})`);
   write('icon_id.dart', 'enum IconId {\n' + ids.join(',\n') + ';\n  const IconId(this.value);\n  final String value;\n}\n');

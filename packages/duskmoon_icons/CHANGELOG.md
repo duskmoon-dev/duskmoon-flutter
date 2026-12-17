@@ -1,3 +1,10 @@
+## Unreleased
+
+- Embed credit and license notices in the original UI SVGs and record the
+  UI artwork license in the design source manifest. Rendering is unchanged.
+- Exclude brand artwork from this release's license grants. The terms
+  already granted for artwork distributed in 2.5.0 remain in effect.
+
 ## 2.5.0
 
 - Include the typed icon catalog and SVG renderers in the coordinated Duskmoon release.

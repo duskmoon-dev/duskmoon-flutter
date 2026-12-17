@@ -26,7 +26,7 @@ const icon = IconDefinition(
         IconNode(
             tag: "line",
             attrs: <String, Object>{"x1": 10, "x2": 14, "y1": 13, "y2": 13})
-      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <polyline points=\"8.5 17 12 7 15.5 17\"/>\n  <line x1=\"10\" x2=\"14\" y1=\"13\" y2=\"13\"/>\n</svg>\n"),
+      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <polyline points=\"8.5 17 12 7 15.5 17\"/>\n  <line x1=\"10\" x2=\"14\" y1=\"13\" y2=\"13\"/>\n</svg>\n"),
       "solid": IconVariant(style: <String, Object>{
         "fill": "currentColor",
         "stroke": "none"
@@ -39,5 +39,5 @@ const icon = IconDefinition(
         IconNode(
             tag: "polygon",
             attrs: <String, Object>{"points": "11.1 12.8 12 9.6 12.9 12.8"})
-      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <path d=\"M 2 12 A 10 10 0 1 0 22 12 A 10 10 0 1 0 2 12 Z M 7.3 17.8 L 11.2 6.2 L 12.8 6.2 L 16.7 17.8 L 14.4 17.8 L 13.5 14.8 L 10.5 14.8 L 9.6 17.8 Z\" fill-rule=\"evenodd\"/>\n  <polygon points=\"11.1 12.8 12 9.6 12.9 12.8\"/>\n</svg>\n")
+      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <path d=\"M 2 12 A 10 10 0 1 0 22 12 A 10 10 0 1 0 2 12 Z M 7.3 17.8 L 11.2 6.2 L 12.8 6.2 L 16.7 17.8 L 14.4 17.8 L 13.5 14.8 L 10.5 14.8 L 9.6 17.8 Z\" fill-rule=\"evenodd\"/>\n  <polygon points=\"11.1 12.8 12 9.6 12.9 12.8\"/>\n</svg>\n")
     });

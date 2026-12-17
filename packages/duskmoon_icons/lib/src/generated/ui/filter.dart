@@ -21,5 +21,5 @@ const icon = IconDefinition(
         IconNode(tag: "polygon", attrs: <String, Object>{
           "points": "3.5 4 20.5 4 14 12.5 14 19 10 21 10 12.5"
         })
-      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <polygon points=\"3.5 4 20.5 4 14 12.5 14 19 10 21 10 12.5\"/>\n</svg>\n")
+      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <polygon points=\"3.5 4 20.5 4 14 12.5 14 19 10 21 10 12.5\"/>\n</svg>\n")
     });

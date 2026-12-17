@@ -44,6 +44,9 @@ MaterialApp(
 
 ## License
 
-The `duskmoon_ui` code is licensed under MIT. The icon and brand artwork
-re-exported from `duskmoon_icons` is licensed under
+The `duskmoon_ui` code is licensed under MIT. UI icon artwork re-exported
+from `duskmoon_icons` is licensed under
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+Neither license in this release covers brand artwork or grants trademark rights.
+See the [artwork policy](https://github.com/duskmoon-dev/duskmoon-flutter/blob/main/packages/duskmoon_icons/ASSET_POLICY.md)
+for attribution and the terms for earlier releases.

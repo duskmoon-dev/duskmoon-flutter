@@ -8,6 +8,43 @@ import { generateDart, type Catalog } from './dart.ts';
 const design = resolve(process.env.DESIGN_ROOT ?? join(import.meta.dir, '../../../design'));
 const { readCatalog } = await import(pathToFileURL(join(design, 'scripts/icons/build.ts')).href);
 
+test('preserves the UI notice in generated SVGs and the distributed license', () => {
+  const catalog: Catalog = readCatalog(design);
+  const { spdx, credit, source, url } = catalog.uiArtworkLicense;
+  const license = readFileSync(join(import.meta.dir, '../../packages/duskmoon_icons/LICENSE'), 'utf8');
+  for (const value of [spdx, credit, source, url]) expect(license).toContain(value);
+  const generated = generateDart(catalog);
+  const ui = generated.get('generated/ui/enable.dart')!;
+  for (const value of [spdx, credit, source, url]) expect(ui).toContain(value);
+  const brands = [...generated].filter(([path]) => path.startsWith('generated/brand/'));
+  expect(brands.length).toBeGreaterThan(0);
+  for (const [, data] of brands) {
+    expect(data).not.toContain(spdx);
+    expect(data).not.toContain(url);
+    expect(data).not.toContain(source);
+  }
+
+  const icon = catalog.icons.find(icon => icon.id === 'ui:enable')!;
+  const { solid } = icon.variants;
+  const variants = { ...icon.variants, solid: { ...solid, svg: solid.svg.replace(credit, '') } };
+  expect(() => generateDart({ ...catalog, icons: [{ ...icon, variants }] }))
+    .toThrow('Missing UI artwork notice on ui:enable/solid');
+});
+
+test('keeps the UI grant separate from brand artwork in package notices', () => {
+  const root = resolve(import.meta.dir, '../..');
+  for (const file of [
+    'README.md', 'packages/duskmoon_ui/README.md', 'packages/duskmoon_icons/README.md',
+    'packages/duskmoon_icons/LICENSE', 'packages/duskmoon_icons/ASSET_POLICY.md',
+  ]) {
+    const notice = readFileSync(join(root, file), 'utf8').replace(/\s+/g, ' ');
+    expect(notice).toContain('CC BY-NC-ND 4.0');
+    expect(notice).toContain('Neither license in this release covers brand artwork or grants trademark rights.');
+  }
+  const policy = readFileSync(join(root, 'packages/duskmoon_icons/ASSET_POLICY.md'), 'utf8');
+  expect(policy).toContain('/blob/v2.5.0/packages/duskmoon_icons/LICENSE');
+});
+
 test('generates the package from artwork alone and reflects an SVG edit', () => {
   const root = mkdtempSync(join(tmpdir(), 'flutter-icon-sources-'));
   try {

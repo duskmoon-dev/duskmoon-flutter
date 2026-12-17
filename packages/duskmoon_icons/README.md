@@ -1,10 +1,14 @@
 # Duskmoon Icons
 
-This preview renders UI icons and software brand artwork from `duskmoon-dev/design`.
-The UI icons and brand artwork, including the SVG data embedded in Dart,
-are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
-You may share the unadapted artwork for noncommercial purposes with
-[attribution](ASSET_POLICY.md). The Flutter code is licensed under MIT.
+This package renders original UI icons and brand drafts from `duskmoon-dev/design`.
+The Flutter code is licensed under MIT. The UI artwork by Duskmoon design / OpenAI
+uses [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+When sharing unadapted UI icons for noncommercial purposes, retain the
+[credit and notices](ASSET_POLICY.md#ui-icons).
+
+Neither license in this release covers brand artwork or grants trademark rights.
+The [brand policy](ASSET_POLICY.md#brand-artwork) explains the scope and
+the rights already granted in 2.5.0.
 
 `DmIcon(DmIcons.search)` renders a static reference with inherited IconTheme
 size, color and opacity. `DmIcons.starSolid` is a separate selected-state shape.
@@ -46,7 +50,8 @@ bun test tool/icons/dart.test.ts
 The generator emits individual Dart definitions, typed references, roles,
 aliases and a separate registry. `--check` verifies byte-level drift and stale
 files without writing to the package. `lib/src/design_icons_source.json` records
-source and content hashes. Theme-token generation is independent.
+source and content hashes and the upstream `uiArtworkLicense`. Every UI SVG
+retains its original credit and license links. Theme-token generation is independent.
 
 Pinned generation requires the exact full design commit and a clean checkout,
 including untracked files. The generator verifies these before loading the
