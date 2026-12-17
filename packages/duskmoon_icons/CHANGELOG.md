@@ -1,4 +1,4 @@
-## Unreleased
+## 2.5.0
 
 - Include the typed icon catalog and SVG renderers in the coordinated Duskmoon release.
 - License the UI icons and brand artwork under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

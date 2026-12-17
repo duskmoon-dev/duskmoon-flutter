@@ -2,7 +2,7 @@ name: duskmoon_code_engine
 description: >-
   Tree-sitter code editor engine with incremental parsing —
   a ground-up port of the CodeMirror 6 architecture for Flutter.
-version: 2.4.0
+version: 2.5.0
 repository: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 issue_tracker: https://github.com/duskmoon-dev/flutter_duskmoon_ui/issues
 resolution: workspace
@@ -17,9 +17,9 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
-  duskmoon_icons: ^0.1.0-dev.1
+  duskmoon_icons: ^2.5.0
   characters: ^1.3.0
-  duskmoon_highlight: ^2.4.0
+  duskmoon_highlight: ^2.5.0
   flutter:
     sdk: flutter
 

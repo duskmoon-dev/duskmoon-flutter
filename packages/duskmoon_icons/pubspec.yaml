@@ -1,7 +1,6 @@
 name: duskmoon_icons
 description: Original Duskmoon SVG icons, typed references, and Flutter renderers.
-version: 0.1.0-dev.1
-publish_to: none
+version: 2.5.0
 repository: https://github.com/duskmoon-dev/duskmoon-flutter
 resolution: workspace
 

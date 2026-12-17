@@ -1,6 +1,6 @@
 name: duskmoon_visualization
 description: Data visualization foundation package for the DuskMoon Design System
-version: 2.4.0
+version: 2.5.0
 homepage: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 repository: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 issue_tracker: https://github.com/duskmoon-dev/flutter_duskmoon_ui/issues
@@ -21,7 +21,7 @@ dependencies:
   flutter:
     sdk: flutter
   archive: ">=3.6.1 <5.0.0"
-  duskmoon_theme: ^2.4.0
+  duskmoon_theme: ^2.5.0
   intl: ^0.20.2
   timezone: ^0.11.2
   vector_math: ^2.4.4

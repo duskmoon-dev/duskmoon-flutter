@@ -1,3 +1,7 @@
+## 2.5.0
+
+- Release 2.5.0 (2026-12-17)
+
 ## 2.4.0
 
 - Add shared-contract constructors for six chart types with stable IDs, typed

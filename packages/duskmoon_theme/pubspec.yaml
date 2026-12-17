@@ -1,6 +1,6 @@
 name: duskmoon_theme
 description: DuskMoon Design System theme for Flutter — codegen-driven, zero dependencies
-version: 2.4.0
+version: 2.5.0
 homepage: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 repository: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 issue_tracker: https://github.com/duskmoon-dev/flutter_duskmoon_ui/issues

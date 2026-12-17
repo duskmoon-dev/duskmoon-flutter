@@ -1,6 +1,6 @@
 name: duskmoon_ui
 description: DuskMoon UI — umbrella package re-exporting all DuskMoon Flutter packages
-version: 2.4.0
+version: 2.5.0
 homepage: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 repository: https://github.com/duskmoon-dev/flutter_duskmoon_ui
 issue_tracker: https://github.com/duskmoon-dev/flutter_duskmoon_ui/issues
@@ -20,15 +20,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  duskmoon_theme: ^2.4.0
-  duskmoon_icons: ^0.1.0-dev.1
-  duskmoon_theme_bloc: ^2.4.0
-  duskmoon_widgets: ^2.4.0
-  duskmoon_settings: ^2.4.0
-  duskmoon_feedback: ^2.4.0
-  duskmoon_visualization: ^2.4.0
-  duskmoon_form: ^2.4.0
-  duskmoon_code_engine: ^2.4.0
+  duskmoon_theme: ^2.5.0
+  duskmoon_icons: ^2.5.0
+  duskmoon_theme_bloc: ^2.5.0
+  duskmoon_widgets: ^2.5.0
+  duskmoon_settings: ^2.5.0
+  duskmoon_feedback: ^2.5.0
+  duskmoon_visualization: ^2.5.0
+  duskmoon_form: ^2.5.0
+  duskmoon_code_engine: ^2.5.0
 
 dev_dependencies:
   flutter_test:

@@ -1,6 +1,6 @@
 name: duskmoon_widgets
 description: Adaptive widget library for DuskMoon Design System
-version: 2.4.0
+version: 2.5.0
 homepage: https://github.com/duskmoon-dev/flutter-duskmoon-ui
 repository: https://github.com/duskmoon-dev/flutter-duskmoon-ui
 issue_tracker: https://github.com/duskmoon-dev/flutter-duskmoon-ui/issues
@@ -20,12 +20,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  duskmoon_theme: ^2.4.0
-  duskmoon_icons: ^0.1.0-dev.1
-  duskmoon_code_engine: ^2.4.0
-  duskmoon_adaptive_scaffold: ^2.4.0
-  duskmoon_mermaid_renderer: ^2.4.0
-  duskmoon_highlight: ^2.4.0
+  duskmoon_theme: ^2.5.0
+  duskmoon_icons: ^2.5.0
+  duskmoon_code_engine: ^2.5.0
+  duskmoon_adaptive_scaffold: ^2.5.0
+  duskmoon_mermaid_renderer: ^2.5.0
+  duskmoon_highlight: ^2.5.0
   markdown: ^7.3.1
   flutter_svg: ^2.5.1
   provider: ^6.1.5+1
