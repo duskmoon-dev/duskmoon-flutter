@@ -34,6 +34,7 @@ MaterialApp(
 
 | Package | Description |
 |---------|-------------|
+| [`duskmoon_icons`](https://pub.dev/packages/duskmoon_icons) | UI icons and brand marks with SVG rendering |
 | [`duskmoon_theme`](https://pub.dev/packages/duskmoon_theme) | Codegen-driven theme with color schemes and extensions |
 | [`duskmoon_widgets`](https://pub.dev/packages/duskmoon_widgets) | Adaptive Material/Cupertino widgets and chat components |
 | [`duskmoon_settings`](https://pub.dev/packages/duskmoon_settings) | Settings UI with 3 platform renderers |
@@ -43,4 +44,6 @@ MaterialApp(
 
 ## License
 
-MIT
+The `duskmoon_ui` code is licensed under MIT. The icon and brand artwork
+re-exported from `duskmoon_icons` is licensed under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

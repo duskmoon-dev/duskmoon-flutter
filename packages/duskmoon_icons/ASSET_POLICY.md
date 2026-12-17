@@ -1,20 +1,30 @@
-# Draft artwork policy
+# Icon and brand artwork
 
-This unpublished candidate carries original UI and brand artwork generated from
-`duskmoon-dev/design`. The licensing and trademark policy for that new artwork is
-pending owner review under the `icons/POLICY-DRAFT.md` candidate in
-[duskmoon-dev/design](https://github.com/duskmoon-dev/design).
-The matching local source is `../design/icons/POLICY-DRAFT.md` relative
-to the Flutter repository root; it is authoritative for this coordinated preview
-until the branch is reviewed.
+The UI icons, brand marks, wordmarks and lockups in `duskmoon_icons` are
+licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives
+4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+This covers the artwork in the SVG strings and drawing data under
+`lib/src/generated/ui/` and `lib/src/generated/brand/`, including rendered
+images. The same terms apply when the icons are accessed through `duskmoon_ui`.
 
-This package does not add a separate license grant for the new artwork, software
-brand marks, wordmarks, lockups, or generated derivatives. Do not treat this
-candidate's generated assets as cleared for external redistribution or as a
-trademark permission. All asset definitions remain `draft` and `publish_to: none`
-is set for this package.
+You may share the unadapted artwork for noncommercial purposes with
+attribution. The license allows you to make adaptations for noncommercial
+use but does not permit sharing them. It grants no trademark rights.
+The [full license terms](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en)
+govern the artwork. The [MIT license](LICENSE) covers the Flutter code only.
 
-The Flutter repository's existing code policy remains in place. No existing
-repository license file has been changed. See [README.md](README.md) for the
-source metadata, reproducible generation, and technical preview scope. Publishing
-requires a separate owner decision after artwork and policy review.
+## Attribution
+
+The [original SVG and YAML files](https://github.com/duskmoon-dev/design/tree/58a6230bfbcac636f45a230def8d8a8e9dc05f70/icons)
+credit `Duskmoon design / OpenAI`. The Flutter generator encodes the SVG
+artwork in Dart. The [source record](lib/src/design_icons_source.json)
+identifies the exact revision and content hashes.
+
+When sharing the artwork, retain the supplied notices, link to the license
+and indicate any changes.
+
+### Suggested credit
+
+> [Duskmoon Icons](https://github.com/duskmoon-dev/design/tree/58a6230bfbcac636f45a230def8d8a8e9dc05f70/icons)
+> by Duskmoon design / OpenAI, licensed under
+> [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

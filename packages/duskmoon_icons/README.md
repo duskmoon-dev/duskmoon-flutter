@@ -1,10 +1,10 @@
-# Duskmoon Icons (draft)
+# Duskmoon Icons
 
-Original UI and software brand artwork from `duskmoon-dev/design`. This package
-is an unpublished workspace preview (`publish_to: none`). All art remains draft.
-New artwork and brand licensing is pending under the upstream draft policy;
-see [ASSET_POLICY.md](ASSET_POLICY.md). This candidate adds no blanket license
-grant for those assets.
+This preview renders UI icons and software brand artwork from `duskmoon-dev/design`.
+The UI icons and brand artwork, including the SVG data embedded in Dart,
+are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+You may share the unadapted artwork for noncommercial purposes with
+[attribution](ASSET_POLICY.md). The Flutter code is licensed under MIT.
 
 `DmIcon(DmIcons.search)` renders a static reference with inherited IconTheme
 size, color and opacity. `DmIcons.starSolid` is a separate selected-state shape.
@@ -77,5 +77,4 @@ send state, and pending attachment removal remain owned by the existing composer
 
 Run `flutter test` in this package for theme, semantics, direction, registry,
 brand aspect ratio, and SVG renderer goldens. The optical matrix covers 16/20/24/32
-px on light/dark backgrounds and state pairs. CI uses Flutter 3.50.1; no release
-or publishing step is part of this preview.
+px on light and dark backgrounds and state pairs.

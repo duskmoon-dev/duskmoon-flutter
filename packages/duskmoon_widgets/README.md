@@ -104,6 +104,9 @@ license and KaTeX MIT notices, including bundled fonts. See
 [Markdown provenance](lib/src/vendor/markdown/SOURCE.md) and
 [math renderer provenance](lib/src/vendor/flutter_math/SOURCE.md).
 
+The default chat attachment, send and stop icons from `duskmoon_icons` are
+licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
 ## Gamepad controller views
 
 Each model has its own implementation file under `lib/src/gamepad/`:

@@ -95,3 +95,6 @@ Flutter-derived source retains its BSD-3-Clause license; DuskMoon modifications
 retain their MIT terms. See [SOURCE.md](SOURCE.md),
 [LICENSE](LICENSE) and [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) for the
 retained notices, import history and known provenance limits.
+
+The default collapse and expand icons from `duskmoon_icons` are licensed
+under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

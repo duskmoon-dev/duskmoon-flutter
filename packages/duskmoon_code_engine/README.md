@@ -56,4 +56,6 @@ and source maintenance.
 
 ## License
 
-MIT. Tree-sitter and grammar license notices ship with `duskmoon_highlight`.
+The editor code is licensed under MIT. The built-in toolbar icons from
+`duskmoon_icons` are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+Tree-sitter and grammar license notices ship with `duskmoon_highlight`.
