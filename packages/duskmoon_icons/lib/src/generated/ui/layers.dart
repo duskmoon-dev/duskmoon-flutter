@@ -27,5 +27,5 @@ const icon = IconDefinition(
         IconNode(
             tag: "polyline",
             attrs: <String, Object>{"points": "3 17 12 21 21 17"})
-      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <polygon points=\"12 3 21 7 12 11 3 7\"/>\n  <polyline points=\"3 12 12 16 21 12\"/>\n  <polyline points=\"3 17 12 21 21 17\"/>\n</svg>\n")
+      ], svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\">\n  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->\n  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->\n  <polygon points=\"12 3 21 7 12 11 3 7\"/>\n  <polyline points=\"3 12 12 16 21 12\"/>\n  <polyline points=\"3 17 12 21 21 17\"/>\n</svg>\n")
     });

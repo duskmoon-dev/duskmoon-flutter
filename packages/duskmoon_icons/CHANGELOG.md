@@ -1,3 +1,9 @@
+## Unreleased
+
+- Sync the original UI SVGs with their attribution and license notices from
+  design. Record the upstream UI license separately from the Flutter package's
+  existing terms for brand artwork. Rendering and icon geometry are unchanged.
+
 ## 2.5.0
 
 - Include the typed icon catalog and SVG renderers in the coordinated Duskmoon release.

@@ -8,6 +8,24 @@ import { generateDart, type Catalog } from './dart.ts';
 const design = resolve(process.env.DESIGN_ROOT ?? join(import.meta.dir, '../../../design'));
 const { readCatalog } = await import(pathToFileURL(join(design, 'scripts/icons/build.ts')).href);
 
+test('preserves the UI notice in generated SVGs and the distributed license', () => {
+  const catalog: Catalog = readCatalog(design);
+  const { spdx, credit, source, url } = catalog.uiArtworkLicense;
+  const license = readFileSync(join(import.meta.dir, '../../packages/duskmoon_icons/LICENSE'), 'utf8');
+  for (const value of [spdx, credit, source, url]) expect(license).toContain(value);
+  const generated = generateDart(catalog);
+  const ui = generated.get('generated/ui/enable.dart')!;
+  const brand = generated.get('generated/brand/duskmoon.dart')!;
+  for (const value of [spdx, credit, source, url]) expect(ui).toContain(value);
+  expect(brand).not.toContain(source);
+
+  const icon = catalog.icons.find(icon => icon.id === 'ui:enable')!;
+  const { solid } = icon.variants;
+  const variants = { ...icon.variants, solid: { ...solid, svg: solid.svg.replace(credit, '') } };
+  expect(() => generateDart({ ...catalog, icons: [{ ...icon, variants }] }))
+    .toThrow('Missing UI artwork notice on ui:enable/solid');
+});
+
 test('generates the package from artwork alone and reflects an SVG edit', () => {
   const root = mkdtempSync(join(tmpdir(), 'flutter-icon-sources-'));
   try {

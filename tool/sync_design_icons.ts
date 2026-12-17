@@ -69,6 +69,7 @@ expected.set('design_icons_source.json', JSON.stringify({
   repository: 'duskmoon-dev/design', catalogVersion: catalog.catalogVersion,
   ...(sourceCommit === undefined ? {} : { sourceCommit }),
   contentHash: catalog.contentHash, sourceHash: catalog.sourceHash,
+  uiArtworkLicense: catalog.uiArtworkLicense,
   uiCount, brandAssetCount, variantCount,
 }, null, 2) + '\n');
 

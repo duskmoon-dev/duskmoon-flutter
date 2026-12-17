@@ -11,6 +11,10 @@ This covers the artwork in SVG strings, drawing data embedded in Dart files
 and rendered images. No trademark rights are granted. See ASSET_POLICY.md
 for attribution and source details.
 
+Duskmoon UI icons by Duskmoon design / OpenAI
+https://github.com/duskmoon-dev/design/tree/main/icons/ui
+The Flutter generator embeds the original UI artwork in Dart.
+
 Flutter code (MIT)
 
 The MIT license below applies only to the code and excludes the artwork.

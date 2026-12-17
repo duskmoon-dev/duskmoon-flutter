@@ -5,6 +5,8 @@ The UI icons and brand artwork, including the SVG data embedded in Dart,
 are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 You may share the unadapted artwork for noncommercial purposes with
 [attribution](ASSET_POLICY.md). The Flutter code is licensed under MIT.
+The design repository's license covers UI icons only. For the included brand
+drafts, see the [separate Flutter package grant](LICENSE).
 
 `DmIcon(DmIcons.search)` renders a static reference with inherited IconTheme
 size, color and opacity. `DmIcons.starSolid` is a separate selected-state shape.
@@ -46,7 +48,8 @@ bun test tool/icons/dart.test.ts
 The generator emits individual Dart definitions, typed references, roles,
 aliases and a separate registry. `--check` verifies byte-level drift and stale
 files without writing to the package. `lib/src/design_icons_source.json` records
-source and content hashes. Theme-token generation is independent.
+source and content hashes and the upstream `uiArtworkLicense`. Every UI SVG
+retains its original credit and license links. Theme-token generation is independent.
 
 Pinned generation requires the exact full design commit and a clean checkout,
 including untracked files. The generator verifies these before loading the
