@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:duskmoon_icons/duskmoon_icons.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,9 +62,11 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    // Keep exact comparisons despite host differences in SVG edge rasterization.
+    final suffix = Platform.isMacOS ? '_macos' : '';
     await expectLater(
       find.byKey(boundary),
-      matchesGoldenFile('goldens/dm_icon_states.png'),
+      matchesGoldenFile('goldens/dm_icon_states$suffix.png'),
     );
   });
 }
