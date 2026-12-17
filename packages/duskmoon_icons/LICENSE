@@ -1,15 +1,16 @@
 Duskmoon Icons
 
-Icon and brand artwork (CC-BY-NC-ND-4.0)
+UI icon artwork (CC-BY-NC-ND-4.0)
 
-The UI icons, brand marks, wordmarks and lockups in this package are licensed
-under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
-International License (CC BY-NC-ND 4.0).
+The UI icon artwork in SVG strings, drawing data and rendered images is
+licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives
+4.0 International License (CC BY-NC-ND 4.0).
 https://creativecommons.org/licenses/by-nc-nd/4.0/
 
-This covers the artwork in SVG strings, drawing data embedded in Dart files
-and rendered images. No trademark rights are granted. See ASSET_POLICY.md
-for attribution and source details.
+Neither license in this release covers brand artwork or grants trademark
+rights. This includes brand marks, wordmarks and lockups. Rights already
+granted under version 2.5.0 remain in effect under its terms.
+See ASSET_POLICY.md for the scope and attribution details.
 
 Duskmoon UI icons by Duskmoon design / OpenAI
 https://github.com/duskmoon-dev/design/tree/main/icons/ui

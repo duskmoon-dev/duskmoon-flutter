@@ -160,7 +160,10 @@ flutter run -d chrome
 
 ## License
 
-DuskMoon code is licensed under MIT. The [icon and brand artwork](packages/duskmoon_icons/ASSET_POLICY.md)
+DuskMoon code is licensed under MIT. The [UI icon artwork](packages/duskmoon_icons/ASSET_POLICY.md#ui-icons)
 is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+Neither license in this release covers brand artwork or grants trademark rights.
+See the [brand policy](packages/duskmoon_icons/ASSET_POLICY.md#brand-artwork) for earlier grants.
+
 See [dependency maintenance](docs/dependency-maintenance.md) for the licenses
 and source records of bundled components.

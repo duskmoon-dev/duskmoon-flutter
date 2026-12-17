@@ -1,38 +1,35 @@
-# Icon and brand artwork
+# Duskmoon icon artwork
 
-The UI icons, brand marks, wordmarks and lockups in `duskmoon_icons` are
-licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives
-4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/).
-This covers the artwork in the SVG strings and drawing data under
-`lib/src/generated/ui/` and `lib/src/generated/brand/`, including rendered
-images. The same terms apply when the icons are accessed through `duskmoon_ui`.
+## UI icons
 
-You may share the unadapted artwork for noncommercial purposes with
-attribution. The license allows you to make adaptations for noncommercial
-use but does not permit sharing them. It grants no trademark rights.
-The [full license terms](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en)
-govern the artwork. The [MIT license](LICENSE) covers the Flutter code only.
+The [original UI artwork](https://github.com/duskmoon-dev/design/blob/main/icons/ui/LICENSE.md)
+is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+This covers the UI artwork in SVG strings, drawing data under
+`lib/src/generated/ui/` and rendered images, including when accessed
+through `duskmoon_ui`. The [MIT license](LICENSE) covers Flutter code only.
 
-## Source and package scope
+You may share the unadapted UI artwork for noncommercial purposes. Credit
+the source, retain the supplied notices and license link, and indicate any
+changes. The license allows noncommercial adaptations but does not permit
+sharing them. The [full terms](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en)
+govern the artwork.
 
-The upstream [UI artwork license](https://github.com/duskmoon-dev/design/blob/main/icons/ui/LICENSE.md)
-covers only the UI icons. The [design repository's brand policy](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md#product-identities)
-keeps brand drafts separate. For the brand artwork included here, the
-[Flutter package license](LICENSE) supplies the separate grant described above.
-It grants no rights to other product assets or trademarks.
+The Flutter generator embeds the original SVGs in Dart. The [source record](lib/src/design_icons_source.json)
+identifies the design revision, content hashes and UI artwork notice.
+A suggested credit follows.
 
-## Attribution
+> [Duskmoon UI icons](https://github.com/duskmoon-dev/design/tree/main/icons/ui)
+> by Duskmoon design / OpenAI ·
+> [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-The [original SVG and YAML files](https://github.com/duskmoon-dev/design/tree/main/icons)
-credit `Duskmoon design / OpenAI`. The Flutter generator encodes the SVG
-artwork in Dart. The [source record](lib/src/design_icons_source.json)
-identifies the exact revision, content hashes and upstream UI artwork notice.
+## Brand artwork
 
-When sharing the artwork, retain the supplied notices, link to the license
-and indicate any changes.
+The [brand drafts](https://github.com/duskmoon-dev/design/blob/main/icons/POLICY-DRAFT.md#product-identities)
+in `lib/src/generated/brand/` include marks, wordmarks and lockups. Neither
+license in this release covers brand artwork or grants trademark rights.
+Access through `DmBrandMark` or `duskmoon_ui` does not change that scope.
 
-### Suggested credit
-
-> [Duskmoon Icons](https://github.com/duskmoon-dev/design/tree/main/icons)
-> by Duskmoon design / OpenAI, licensed under
-> [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+The [2.5.0 license](https://github.com/duskmoon-dev/duskmoon-flutter/blob/v2.5.0/packages/duskmoon_icons/LICENSE)
+covered the UI and brand artwork distributed in that version. This release
+does not revoke rights already granted under those terms. The earlier
+license did not grant trademark rights.

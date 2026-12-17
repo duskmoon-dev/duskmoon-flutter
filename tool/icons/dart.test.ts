@@ -15,15 +15,34 @@ test('preserves the UI notice in generated SVGs and the distributed license', ()
   for (const value of [spdx, credit, source, url]) expect(license).toContain(value);
   const generated = generateDart(catalog);
   const ui = generated.get('generated/ui/enable.dart')!;
-  const brand = generated.get('generated/brand/duskmoon.dart')!;
   for (const value of [spdx, credit, source, url]) expect(ui).toContain(value);
-  expect(brand).not.toContain(source);
+  const brands = [...generated].filter(([path]) => path.startsWith('generated/brand/'));
+  expect(brands.length).toBeGreaterThan(0);
+  for (const [, data] of brands) {
+    expect(data).not.toContain(spdx);
+    expect(data).not.toContain(url);
+    expect(data).not.toContain(source);
+  }
 
   const icon = catalog.icons.find(icon => icon.id === 'ui:enable')!;
   const { solid } = icon.variants;
   const variants = { ...icon.variants, solid: { ...solid, svg: solid.svg.replace(credit, '') } };
   expect(() => generateDart({ ...catalog, icons: [{ ...icon, variants }] }))
     .toThrow('Missing UI artwork notice on ui:enable/solid');
+});
+
+test('keeps the UI grant separate from brand artwork in package notices', () => {
+  const root = resolve(import.meta.dir, '../..');
+  for (const file of [
+    'README.md', 'packages/duskmoon_ui/README.md', 'packages/duskmoon_icons/README.md',
+    'packages/duskmoon_icons/LICENSE', 'packages/duskmoon_icons/ASSET_POLICY.md',
+  ]) {
+    const notice = readFileSync(join(root, file), 'utf8').replace(/\s+/g, ' ');
+    expect(notice).toContain('CC BY-NC-ND 4.0');
+    expect(notice).toContain('Neither license in this release covers brand artwork or grants trademark rights.');
+  }
+  const policy = readFileSync(join(root, 'packages/duskmoon_icons/ASSET_POLICY.md'), 'utf8');
+  expect(policy).toContain('/blob/v2.5.0/packages/duskmoon_icons/LICENSE');
 });
 
 test('generates the package from artwork alone and reflects an SVG edit', () => {
