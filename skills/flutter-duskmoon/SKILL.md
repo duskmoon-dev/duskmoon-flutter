@@ -1,94 +1,86 @@
 ---
 name: flutter-duskmoon
-description: Flutter DuskMoon UI design system — theme, adaptive widgets, settings, feedback, forms, data visualization, code editor engine, and BLoC theme persistence. Use when building Flutter apps with duskmoon_ui, duskmoon_theme, duskmoon_widgets, duskmoon_settings, duskmoon_feedback, duskmoon_form, duskmoon_visualization, duskmoon_code_engine, or duskmoon_theme_bloc packages.
+description: Implement, integrate, or debug Flutter screens with DuskMoon packages. Use for duskmoon_ui imports, Dm widgets, themes, adaptive scaffolds, icons, settings, forms, feedback, charts, Markdown, chat, Mermaid, code editing or highlighting in a DuskMoon app. Covers component selection, wiring callbacks, and widget tests (组件选型、接入、示例). For layout, visual hierarchy, or UX review, use flutter-duskmoon-design.
 ---
 
-# Flutter DuskMoon UI Design System
+# Build with DuskMoon Flutter
 
-Complete component library for Flutter apps with codegen-driven theming, adaptive (Material/Cupertino) widgets, platform-aware settings UI, feedback helpers, and data visualization.
+Start with the user's task and the target application's installed version. Preserve its router, state management, localization, and existing package choices. For a design-only request, describe the proposed composition and interactions and leave the code unchanged.
 
-## Quick Start
+## Find the right API
 
-### Umbrella package (recommended)
+1. Check `pubspec.yaml` and the lockfile or local workspace. These examples target **2.5.1**. Follow the resolved public libraries when versions differ. Avoid upgrading an app just to use an example.
+2. Read only the rows needed below. Use the umbrella for a screen spanning packages, or the existing focused dependency for a single concern. Declare every package imported directly. Use public entry points and avoid internal source imports.
+3. Check the constructor, callback types, controller ownership and platform support before implementing. In this repository start at `packages/<package>/lib/<package>.dart`, then trace exports and inspect the package tests. For working compositions see `example/design_preview` and `example/duo_screen`.
 
-Add `duskmoon_ui` to get theme, widgets, settings, feedback, forms, visualization, theme BLoC, and code-engine primitives in one import:
+| Task | Read | Starting point |
+| --- | --- | --- |
+| Bootstrap an app, resolve an import or editor name conflict | [duskmoon_ui](duskmoon_ui.md) | `MaterialApp`, `DmEditorTheme` |
+| Apply a light/dark pair or override platform style | [duskmoon_theme](duskmoon_theme.md) | `DmThemeData`, `DmColorExtension`, `DmPlatformOverride` |
+| Remember a palette and brightness choice | [duskmoon_theme_bloc](duskmoon_theme_bloc.md) | `DmThemeBloc` |
+| Buttons, fields, navigation, cards, Markdown, chat, gamepads | [duskmoon_widgets](duskmoon_widgets.md) | `DmButton`, `DmMarkdown`, `DmChatView` |
+| Navigation shell, split panes, breakpoints, dual screens | [duskmoon_adaptive_scaffold](duskmoon_adaptive_scaffold.md) | `DmScaffold`, `DmAdaptiveScaffold`, `DuoScreen` |
+| UI icons, logical directions, brand marks, name lookup | [duskmoon_icons](duskmoon_icons.md) | `DmIcon`, `DmIconRoles`, `DmBrandMark` |
+| Group preferences with immediate changes | [duskmoon_settings](duskmoon_settings.md) | `SettingsList`, `SettingsSection`, `SettingsTile` |
+| Validate, submit, or step through a form | [duskmoon_form](duskmoon_form.md) | `FormBloc`, field BLoCs, `DmFormBlocListener` |
+| Confirm, undo, report a result, present actions | [duskmoon_feedback](duskmoon_feedback.md) | `showDmDialog`, `showDmUndoSnackbar` |
+| Plot data or coordinate a selection | [duskmoon_visualization](duskmoon_visualization.md) | `DmVizLineChart`, `DmVizInteraction` |
+| Edit source or programmatically change a document | [duskmoon_code_engine](duskmoon_code_engine.md) | `DmCodeEditor`, `EditorViewController` |
+| Work with syntax captures outside the editor | [duskmoon_highlight](duskmoon_highlight.md) | `TreeSitterRuntime`, `TreeSitterSession` |
+| Display or parse a diagram | [duskmoon_mermaid_renderer](duskmoon_mermaid_renderer.md) | `DmMermaidView` |
+
+## Start a new app
+
+For the 2.5.1 umbrella use Dart 3.14+ within the supported 3.x range and Flutter 3.50+. Merge these entries into the host manifest.
 
 ```yaml
-# pubspec.yaml
 dependencies:
-  duskmoon_ui: ^1.6.0
+  flutter:
+    sdk: flutter
+  duskmoon_ui: ^2.5.1
+
+flutter:
+  uses-material-design: true
 ```
+
+This runnable example keeps the action's context below the app and puts a `Scaffold` under its messenger. In an existing `MaterialApp.router`, keep the router and merge `...dmFluentLocalizationsDelegates` into the app's delegates for Fluent overlays.
 
 ```dart
 import 'package:duskmoon_ui/duskmoon_ui.dart';
-```
-
-### Individual packages
-
-```yaml
-dependencies:
-  duskmoon_theme: ^1.6.0           # Theme only
-  duskmoon_widgets: ^1.6.0         # Adaptive widgets, markdown, chat
-  duskmoon_settings: ^1.6.0        # Settings UI
-  duskmoon_feedback: ^1.6.0        # Dialogs, toasts, snackbars
-  duskmoon_form: ^1.6.0            # BLoC-based form management
-  duskmoon_visualization: ^1.6.0   # Data visualization charts
-  duskmoon_theme_bloc: ^1.6.0      # BLoC persistence
-  duskmoon_adaptive_scaffold: ^1.6.0  # Responsive scaffold
-  duskmoon_code_engine: ^1.6.0     # Code editor engine
-```
-
-## Skill Modules
-
-Detailed documentation is split by package:
-
-- [duskmoon_ui.md](duskmoon_ui.md) — Umbrella package direct exports and `DmEditorTheme`
-- [duskmoon_theme.md](duskmoon_theme.md) — Theme system, color schemes, text themes, extensions
-- [duskmoon_widgets.md](duskmoon_widgets.md) — Adaptive widgets (Material/Cupertino/Fluent) plus markdown rendering, markdown input, chat, and code editor
-- [duskmoon_settings.md](duskmoon_settings.md) — Platform-aware settings UI (Material/Cupertino/Fluent)
-- [duskmoon_feedback.md](duskmoon_feedback.md) — Dialogs, snackbars, toasts, bottom sheets
-- [duskmoon_form.md](duskmoon_form.md) — BLoC-based form state management with adaptive field builders and field BLoCs
-- [duskmoon_visualization.md](duskmoon_visualization.md) — Data visualization: line, bar, scatter, heatmap, network graph, map chart
-- [duskmoon_theme_bloc.md](duskmoon_theme_bloc.md) — BLoC for persisting theme via SharedPreferences
-- [duskmoon_adaptive_scaffold.md](duskmoon_adaptive_scaffold.md) — Responsive scaffold with M3 adaptive layout, breakpoints, and slot-based composition
-- [duskmoon_code_engine.md](duskmoon_code_engine.md) — Pure Dart code editor engine with 19 language grammars, incremental parsing, and syntax highlighting
-
-## Minimal App Example
-
-```dart
 import 'package:flutter/material.dart';
-import 'package:duskmoon_ui/duskmoon_ui.dart';
 
-void main() => runApp(const MyApp());
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: DmThemeData.sunshine(),
-      darkTheme: DmThemeData.moonlight(),
-      themeMode: ThemeMode.system,
-      home: const HomePage(),
+void main() => runApp(
+      MaterialApp(
+        theme: DmThemeData.sunshine(),
+        darkTheme: DmThemeData.moonlight(),
+        themeMode: ThemeMode.system,
+        localizationsDelegates: dmFluentLocalizationsDelegates,
+        home: const DraftsPage(),
+      ),
     );
-  }
-}
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class DraftsPage extends StatelessWidget {
+  const DraftsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: DmAppBar(title: const Text('DuskMoon App')),
+      appBar: const DmAppBar(title: Text('Drafts')),
       body: Center(
         child: DmButton(
-          onPressed: () => showDmSuccessToast(
+          onPressed: () => showDmDialog<void>(
             context: context,
-            message: 'Hello from DuskMoon!',
+            title: const Text('About drafts'),
+            content:
+                const Text('Drafts stay on this device until you publish.'),
+            actions: [
+              DmDialogAction(
+                onPressed: (dialog) => Navigator.of(dialog).pop(),
+                child: const Text('Close'),
+              ),
+            ],
           ),
-          child: const Text('Tap me'),
+          child: const Text('Where are drafts saved?'),
         ),
       ),
     );
@@ -96,34 +88,9 @@ class HomePage extends StatelessWidget {
 }
 ```
 
-## Architecture Overview
+## Wire and verify
 
-```
-duskmoon_theme              <- Pure theme, zero external deps
-    +-- duskmoon_theme_bloc <- BLoC for theme persistence
-    +-- duskmoon_widgets    <- Adaptive widgets + markdown + chat + code editor
-    |       +-- duskmoon_code_engine (for DmCodeEditor)
-    +-- duskmoon_settings   <- Settings UI (Material/Cupertino/Fluent)
-    +-- duskmoon_feedback   <- Dialogs, snackbars, toasts, bottom sheets
-    +-- duskmoon_form       <- BLoC-based form management (depends on theme + widgets)
-    +-- duskmoon_visualization <- Data visualization charts (depends on theme)
-    +-- duskmoon_code_engine <- Pure Dart code editor (re-exported by umbrella)
-            |
-        duskmoon_ui         <- Umbrella: re-exports primary packages
-                               Provides DmEditorTheme (fromTheme, sunshine, moonlight)
-
-duskmoon_code_engine        <- Pure Dart code editor (standalone)
-duskmoon_adaptive_scaffold  <- Responsive scaffold (forked, independently versioned)
-```
-
-`duskmoon_ui` does not directly export `duskmoon_adaptive_scaffold`; import
-that package separately for low-level scaffold APIs.
-
-## Conventions
-
-- All public classes use `Dm` prefix
-- Factory classes are `abstract final` with static methods
-- Generated token files use `.g.dart` suffix in `src/generated/`
-- BLoC classes (user-subclassable) keep original names (e.g., `FormBloc`, `TextFieldBloc`); only UI widgets get `Dm` prefix
-- Platform resolution is 4-tier: widget `platformOverride` -> `DmPlatformOverride` InheritedWidget -> `DuskmoonApp` -> `Theme.of(context).platform`
-- `DmPlatformStyle` has 3 values: `material`, `cupertino`, `fluent`
+- `MaterialApp` owns Flutter theming. `DuskmoonApp` is an optional platform-style provider. Read `Theme.of(context)` below the app. Adaptation varies by component.
+- Render from the owner's state. Connect selection, submission, retry and dismissal to real callbacks. Keep controllers stable across rebuilds and dispose only those you create. Check `context.mounted` after an asynchronous gap.
+- Use the project's actual localization and data. Prefer Flutter primitives for gaps in the catalog. Before shipping icon artwork, check the [separate artwork terms](duskmoon_icons.md), including defaults inside composite controls.
+- Format changed Dart files, run the host analyzer and focused `flutter test` in the affected package. In this repository use `melos run analyze` for the [SDK import policy](duskmoon_ui.md#sdk-compatibility). Exercise a successful interaction and its failure or disabled state. Check supported styles, light/dark, text scaling, and width transitions that affect the task. Report what actually ran.

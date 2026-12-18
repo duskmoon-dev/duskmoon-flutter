@@ -1,76 +1,45 @@
-# duskmoon_ui
+# Choose the import boundary
 
-Umbrella package for single-import access to the DuskMoon design system.
+Use `package:duskmoon_ui/duskmoon_ui.dart` for a multi-feature screen. Keep a focused package when its public library already covers the task. For example, a theme-only host can depend on `duskmoon_theme`. See the [runnable app](SKILL.md#start-a-new-app) for setup.
 
-## Installation
+## What one import gives you
 
-```yaml
-dependencies:
-  duskmoon_ui: ^1.6.0
-```
+| Available through `duskmoon_ui` | Boundary in 2.5.1 |
+| --- | --- |
+| Theme, theme BLoC, widgets, settings, feedback, forms and visualization | Public libraries are re-exported. `flutter/material.dart` still supplies `MaterialApp`, `Scaffold`, `Text` and `NavigationDestination`. |
+| `DmIcon`, `DmIcons`, `DmIconRoles`, `DmBrandMark` | Static references only. [Runtime lookup](duskmoon_icons.md) needs `package:duskmoon_icons/duskmoon_icons_registry.dart`. |
+| `DmScaffold`, `DmAdaptiveScaffold`, `Breakpoints`, `AdaptiveLayout` and `DuoScreen` | The widgets library exports the adaptive scaffold library through its scaffold wrapper. |
+| `DmMermaidView`, `MermaidLayoutConfig`, `MermaidRenderOptions`, `MermaidTheme` | For diagram models, parsing and rendering APIs use [duskmoon_mermaid_renderer](duskmoon_mermaid_renderer.md) directly. |
+| `DmCodeEditor`, `EditorViewController`, `EditorState`, `EditorTheme`, engine primitives | The umbrella keeps the widget editor and hides the engine's same-named shell. [TreeSitterSession](duskmoon_highlight.md) needs a direct highlight import. |
+
+## Choose an editor deliberately
+
+The widget takes a language **string**. To add engine-specific bars or actions, declare `duskmoon_code_engine` and prefix the import. The engine shell takes `LanguageSupport?` for `language`. See the [editor guide](duskmoon_code_engine.md) for controllers and language resolution.
 
 ```dart
+import 'package:duskmoon_code_engine/duskmoon_code_engine.dart' as engine;
 import 'package:duskmoon_ui/duskmoon_ui.dart';
+import 'package:flutter/material.dart';
+
+Widget preview(String code) => SizedBox(
+      height: 240,
+      child: DmCodeEditor(initialDoc: code, language: 'dart', readOnly: true),
+    );
+
+Widget editor(BuildContext context, engine.EditorViewController controller) =>
+    engine.DmCodeEditor(
+      title: 'Scratchpad',
+      controller: controller,
+      theme: DmEditorTheme.fromTheme(Theme.of(context)),
+    );
 ```
 
-## Direct Exports
+`DmEditorTheme.fromTheme` is the umbrella's `ThemeData` adapter. `DmEditorTheme.sunshine()` and `.moonlight()` pin a specific appearance. For the widgets-only import use `DmCodeEditorTheme.fromContext(context)`, or let the widget resolve its theme.
 
-`packages/duskmoon_ui/lib/duskmoon_ui.dart` exports:
+## SDK compatibility
 
-```dart
-export 'package:duskmoon_theme/duskmoon_theme.dart';
-export 'package:duskmoon_theme_bloc/duskmoon_theme_bloc.dart';
-export 'package:duskmoon_widgets/duskmoon_widgets.dart';
-export 'package:duskmoon_settings/duskmoon_settings.dart';
-export 'package:duskmoon_feedback/duskmoon_feedback.dart';
-export 'package:duskmoon_visualization/duskmoon_visualization.dart';
-export 'package:duskmoon_form/duskmoon_form.dart';
-export 'package:duskmoon_code_engine/duskmoon_code_engine.dart'
-    hide DmCodeEditor;
-export 'src/code_engine_theme.dart' show DmEditorTheme;
-```
+Keep the SDK Material and Cupertino libraries for DuskMoon 2.5.1 types. In the repository, `tool/analyze.dart` reports the Flutter 3.50 SDK import deprecations while allowing those two specific diagnostics. Hosted `material_ui` and `cupertino_ui` define distinct types. Switching an import in isolation can break a `ThemeData` or navigator boundary. Keep all other diagnostics actionable.
 
-`duskmoon_adaptive_scaffold` is not directly exported by `duskmoon_ui`.
-Use `package:duskmoon_adaptive_scaffold/duskmoon_adaptive_scaffold.dart`
-when you need low-level adaptive scaffold APIs.
+## If a symbol is ambiguous
 
-## DmEditorTheme
-
-Use `DmEditorTheme` when code editor theme derivation needs a `ThemeData`
-instead of a `BuildContext`.
-
-```dart
-final editorTheme = DmEditorTheme.fromTheme(DmThemeData.sunshine());
-final lightEditor = DmEditorTheme.sunshine();
-final darkEditor = DmEditorTheme.moonlight();
-```
-
-API:
-
-```dart
-abstract final class DmEditorTheme {
-  static EditorTheme fromTheme(ThemeData themeData);
-  static EditorTheme sunshine();
-  static EditorTheme moonlight();
-}
-```
-
-Use `DmCodeEditorTheme.fromContext(context)` from `duskmoon_widgets` inside
-widget build methods.
-
-## Example
-
-```dart
-MaterialApp(
-  theme: DmThemeData.sunshine(),
-  darkTheme: DmThemeData.moonlight(),
-  home: DmScaffold(
-    destinations: const [
-      NavigationDestination(icon: Icon(Icons.widgets), label: 'Widgets'),
-      NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
-    ],
-    smallBody: (_) => const Center(child: Text('Ready')),
-    body: (_) => const Center(child: Text('Ready')),
-  ),
-)
-```
+Read the error's two import paths and prefix the narrower library. A public class named `SettingsTile`, `FormBloc`, or `EditorState` is intentional. Preserve the published name. For installed apps check the resolved package source before adopting any newer symbol from the repository.

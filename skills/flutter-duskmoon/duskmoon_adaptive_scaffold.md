@@ -1,371 +1,122 @@
-# duskmoon_adaptive_scaffold
+# Adaptive navigation and panes
 
-Responsive scaffold implementing Material Design 3 adaptive layout. Forked from `flutter_adaptive_scaffold`, versioned in sync with other DuskMoon packages.
+Use a Flutter `Scaffold` for one page in an existing shell. Choose `DmScaffold` from `duskmoon_widgets` or `duskmoon_ui` for two or more destinations. The wrapper also exposes the lower-level library. For direct use declare `duskmoon_adaptive_scaffold` and import `package:duskmoon_adaptive_scaffold/duskmoon_adaptive_scaffold.dart`.
 
-## Installation
+## Choose layout by available width
 
-```yaml
-dependencies:
-  duskmoon_adaptive_scaffold: ^1.6.0
-```
+The standard breakpoints are in logical pixels. `Breakpoint.isActive(context)` reads `MediaQuery` and honors any platform restriction via `Theme.of(context).platform`. Inside a constrained pane, use `LayoutBuilder` to measure that pane.
 
-```dart
-import 'package:duskmoon_adaptive_scaffold/duskmoon_adaptive_scaffold.dart';
-```
+| Width | Breakpoint | Default navigation in `DmScaffold` | Body override |
+| --- | --- | --- | --- |
+| Below 600 | `small` | Bottom bar | `smallBody` |
+| 600 to below 840 | `medium` | Compact rail | `body` |
+| 840 to below 1200 | `mediumLarge` | Extended rail | `mediumLargeBody` |
+| 1200 to below 1600 | `large` | Extended rail | `largeBody` |
+| 1600 and above | `extraLarge` | Extended rail | `extraLargeBody` |
 
-## Core Classes
+`body` and `secondaryBody` are also the fallback builders. A missing override can therefore leave a second pane visible on a phone. Gate the secondary builder on available width, or suppress it for a specific breakpoint with `smallSecondaryBody: DmAdaptiveScaffold.emptyBuilder`.
 
-### DmAdaptiveScaffold — High-Level Adaptive Layout
+## Keep destination and item selection separate
 
-Handles navigation switching automatically: `BottomNavigationBar` on small screens, `NavigationRail` on medium, extended `NavigationRail` on large, and optional `Drawer` on small desktop.
-
-```dart
-DmAdaptiveScaffold(
-  destinations: const [
-    NavigationDestination(icon: Icon(Icons.inbox), label: 'Inbox'),
-    NavigationDestination(icon: Icon(Icons.article), label: 'Articles'),
-    NavigationDestination(icon: Icon(Icons.chat), label: 'Chat'),
-    NavigationDestination(icon: Icon(Icons.video_call), label: 'Video'),
-  ],
-  selectedIndex: _selectedIndex,
-  onSelectedIndexChange: (index) => setState(() => _selectedIndex = index),
-  smallBody: (_) => ListView.builder(
-    itemCount: children.length,
-    itemBuilder: (_, idx) => children[idx],
-  ),
-  body: (_) => GridView.count(crossAxisCount: 2, children: children),
-)
-```
-
-Key constructor parameters:
+Place this page below an existing `MaterialApp`. Supply a map keyed by stable document IDs and the settings page content. On a phone, opening a document replaces the list. Both the header button and system Back return to the list. Widening the same window shows the selected document beside the list. Keep any editable draft above the changing slots as well.
 
 ```dart
-const DmAdaptiveScaffold({
-  required List<NavigationDestination> destinations, // Min 2
-  int? selectedIndex,
-  void Function(int)? onSelectedIndexChange,
-
-  // Body builders per breakpoint (null = use default body)
-  WidgetBuilder? smallBody,
-  WidgetBuilder? body,              // Default body for medium+
-  WidgetBuilder? mediumLargeBody,
-  WidgetBuilder? largeBody,
-  WidgetBuilder? extraLargeBody,
-
-  // Secondary body (detail pane) per breakpoint
-  WidgetBuilder? smallSecondaryBody,
-  WidgetBuilder? secondaryBody,
-  WidgetBuilder? mediumLargeSecondaryBody,
-  WidgetBuilder? largeSecondaryBody,
-  WidgetBuilder? extraLargeSecondaryBody,
-
-  double? bodyRatio,                // e.g. 0.3 = body takes 30%
-  Axis bodyOrientation,             // horizontal (default) or vertical
-
-  // Breakpoint overrides
-  Breakpoint smallBreakpoint,       // default: Breakpoints.small
-  Breakpoint mediumBreakpoint,      // default: Breakpoints.medium
-  Breakpoint mediumLargeBreakpoint, // default: Breakpoints.mediumLarge
-  Breakpoint largeBreakpoint,       // default: Breakpoints.large
-  Breakpoint extraLargeBreakpoint,  // default: Breakpoints.extraLarge
-
-  // Navigation rail customization
-  Widget? leadingUnextendedNavRail,
-  Widget? leadingExtendedNavRail,
-  Widget? trailingNavRail,
-  EdgeInsetsGeometry navigationRailPadding, // default: EdgeInsets.all(8)
-  double navigationRailWidth,              // default: 72
-  double extendedNavigationRailWidth,      // default: 192
-  double? groupAlignment,
-  NavigationRailDestinationBuilder? navigationRailDestinationBuilder,
-
-  // Collapse/expand toggle
-  bool? isExtendedOverride,         // null = auto, true = always extended
-  void Function(bool)? onExtendedChange,
-  bool showCollapseToggle,          // default: false
-  IconData collapseIcon,            // default: Icons.menu_open
-  IconData expandIcon,              // default: Icons.menu
-
-  // Drawer
-  bool useDrawer,                   // default: true
-  Breakpoint drawerBreakpoint,      // default: Breakpoints.smallDesktop
-  PreferredSizeWidget? appBar,
-  Breakpoint? appBarBreakpoint,
-
-  // Animation
-  bool internalAnimations,          // default: true
-  Duration transitionDuration,      // default: Duration(seconds: 1)
-})
-```
-
-### Static Helper Methods
-
-```dart
-// Convert NavigationDestination to NavigationRailDestination
-DmAdaptiveScaffold.toRailDestination(destination)
-
-// Build a standard NavigationRail widget
-DmAdaptiveScaffold.standardNavigationRail(
-  destinations: railDestinations,
-  selectedIndex: 0,
-  extended: true,
-  width: 192,
-  backgroundColor: null,
-  padding: const EdgeInsets.all(kNavigationRailDefaultPadding),
-  leading: null,
-  trailing: null,
-  groupAlignment: null,
-  selectedIconTheme: null,
-  unselectedIconTheme: null,
-  selectedLabelTextStyle: null,
-  unSelectedLabelTextStyle: null,
-  labelType: NavigationRailLabelType.none,
-  onDestinationSelected: (i) {},
-)
-
-// Build a standard BottomNavigationBar widget
-DmAdaptiveScaffold.standardBottomNavigationBar(
-  destinations: destinations,
-  currentIndex: 0,
-  iconSize: 24,
-  onDestinationSelected: (i) {},
-)
-
-// Build a Material 3 staggered grid
-DmAdaptiveScaffold.toMaterialGrid(
-  widgets: myWidgets,
-  breakpoints: Breakpoints.all,
-  margin: null,
-  itemColumns: null,
-)
-```
-
-```dart
-typedef NavigationRailDestinationBuilder = NavigationRailDestination Function(
-  int index,
-  NavigationDestination destination,
-);
-
-DmAdaptiveScaffold.emptyBuilder // static WidgetBuilder returning SizedBox()
-```
-
-### Built-in Animations
-
-```dart
-DmAdaptiveScaffold.bottomToTop  // Slide up from bottom
-DmAdaptiveScaffold.topToBottom  // Slide down off screen
-DmAdaptiveScaffold.leftOutIn    // Slide in from left
-DmAdaptiveScaffold.leftInOut    // Slide out to left
-DmAdaptiveScaffold.rightOutIn   // Slide in from right
-DmAdaptiveScaffold.fadeIn       // Fade in with easeInCubic
-DmAdaptiveScaffold.fadeOut      // Fade out with easeInCubic
-DmAdaptiveScaffold.stayOnScreen // Keep visible during transition
-```
-
-### AdaptiveLayout — Low-Level Layout API
-
-More customizable than `DmAdaptiveScaffold`. Uses 6 named slots, each accepting a `SlotLayout`:
-
-```dart
-AdaptiveLayout(
-  primaryNavigation: SlotLayout(
-    config: {
-      Breakpoints.small: SlotLayout.from(
-        key: const Key('Primary Navigation Small'),
-        builder: (_) => const SizedBox.shrink(),
-      ),
-      Breakpoints.medium: SlotLayout.from(
-        key: const Key('Primary Navigation Medium'),
-        inAnimation: DmAdaptiveScaffold.leftOutIn,
-        builder: (_) => DmAdaptiveScaffold.standardNavigationRail(
-          destinations: destinations,
-          selectedIndex: selectedIndex,
-        ),
-      ),
-      Breakpoints.mediumLarge: SlotLayout.from(
-        key: const Key('Primary Navigation MediumLarge'),
-        inAnimation: DmAdaptiveScaffold.leftOutIn,
-        builder: (_) => DmAdaptiveScaffold.standardNavigationRail(
-          extended: true,
-          destinations: destinations,
-          selectedIndex: selectedIndex,
-        ),
-      ),
-    },
-  ),
-  body: SlotLayout(
-    config: {
-      Breakpoints.small: SlotLayout.from(
-        key: const Key('Body Small'),
-        builder: (_) => ListView.builder(
-          itemCount: children.length,
-          itemBuilder: (_, idx) => children[idx],
-        ),
-      ),
-      Breakpoints.mediumAndUp: SlotLayout.from(
-        key: const Key('Body Medium'),
-        builder: (_) => GridView.count(
-          crossAxisCount: 2,
-          children: children,
-        ),
-      ),
-    },
-  ),
-  secondaryBody: SlotLayout(...),
-  bottomNavigation: SlotLayout(...),
-  topNavigation: SlotLayout(...),
-  secondaryNavigation: SlotLayout(...),
-  bodyRatio: 0.5,
-  bodyOrientation: Axis.horizontal,
-  transitionDuration: const Duration(seconds: 1),
-  internalAnimations: true,
-)
-```
-
-### SlotLayout — Breakpoint-Based Widget Switching
-
-Maps `Breakpoint`s to `SlotLayoutConfig`s. The last active breakpoint wins.
-
-```dart
-SlotLayout(
-  config: {
-    Breakpoints.small: SlotLayout.from(
-      key: const Key('nav-small'),
-      builder: (_) => const BottomNavBar(),
-      inAnimation: DmAdaptiveScaffold.bottomToTop,
-      outAnimation: DmAdaptiveScaffold.topToBottom,
-      inDuration: const Duration(milliseconds: 500),
-      outDuration: const Duration(milliseconds: 300),
-      inCurve: Curves.easeOut,
-      outCurve: Curves.easeIn,
-    ),
-    Breakpoints.mediumAndUp: SlotLayout.from(
-      key: const Key('nav-medium'),
-      builder: (_) => const SideNav(),
-    ),
-  },
-)
-
-// Pick widget programmatically
-final config = SlotLayout.pickWidget(context, slotConfig);
-```
-
-### Breakpoints — Material 3 Screen Size Constants
-
-```dart
-// Size-based breakpoints
-Breakpoints.small          // width: 0–600 dp
-Breakpoints.medium         // width: 600–840 dp
-Breakpoints.mediumLarge    // width: 840–1200 dp
-Breakpoints.large          // width: 1200–1600 dp
-Breakpoints.extraLarge     // width: 1600+ dp
-
-// "And up" variants (no upper bound)
-Breakpoints.smallAndUp     // width >= 0
-Breakpoints.mediumAndUp    // width >= 600
-Breakpoints.mediumLargeAndUp // width >= 840
-Breakpoints.largeAndUp     // width >= 1200
-
-// Platform-specific variants
-Breakpoints.smallDesktop   // small + desktop only
-Breakpoints.smallMobile    // small + mobile only
-Breakpoints.mediumDesktop  // medium + desktop only
-Breakpoints.mediumMobile   // medium + mobile only
-// ... same pattern for mediumLarge, large, extraLarge
-
-// Fallthrough
-Breakpoints.standard       // Always active (lowest priority)
-Breakpoints.all            // List<Breakpoint> in resolution order
-```
-
-### Breakpoint Class
-
-```dart
-// Check which breakpoint is active
-final bp = Breakpoint.activeBreakpointOf(context);
-final bp = Breakpoint.defaultBreakpointOf(context);
-final bp = Breakpoint.maybeActiveBreakpointFromSlotLayout(context);
-final bp = Breakpoint.activeBreakpointIn(context, Breakpoints.all);
-
-// Platform checks
-Breakpoint.isDesktop(context) // macOS, Windows, Linux
-Breakpoint.isMobile(context)  // Android, iOS, Fuchsia
-
-// Comparison operators
-Breakpoints.medium > Breakpoints.small   // true
-Breakpoints.small < Breakpoints.large    // true
-bp.between(Breakpoints.medium, Breakpoints.large) // true if in range
-
-// Custom breakpoint
-const myBreakpoint = Breakpoint(
-  beginWidth: 500,
-  endWidth: 900,
-  beginHeight: 400,
-  endHeight: 700,
-  platform: Breakpoint.desktop,
-  spacing: 24,
-  margin: 24,
-  padding: 8,
-  recommendedPanes: 2,
-  maxPanes: 2,
-);
-
-if (myBreakpoint.isActive(context)) { ... }
-```
-
-### Material 3 Spacing Constants
-
-```dart
-kMaterialCompactSpacing     // 0.0  (small breakpoint)
-kMaterialMediumAndUpSpacing // 24.0 (medium+ breakpoints)
-kMaterialCompactMargin      // 16.0 (small breakpoint)
-kMaterialMediumAndUpMargin  // 24.0 (medium+ breakpoints)
-kMaterialPadding            // 4.0  (base padding, scaled per breakpoint)
-kNavigationRailDefaultPadding // 8.0
-```
-
-`SlotLayoutConfig.empty()` returns an empty config for slots that should
-intentionally render nothing.
-
-## Complete Example
-
-```dart
+import 'package:duskmoon_ui/duskmoon_ui.dart';
 import 'package:flutter/material.dart';
-import 'package:duskmoon_adaptive_scaffold/duskmoon_adaptive_scaffold.dart';
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+class LibraryPage extends StatefulWidget {
+  const LibraryPage(
+      {super.key, required this.documents, required this.settings});
+
+  final Map<String, ({String title, String body})> documents;
+  final Widget settings;
 
   @override
-  State<MyApp> createState() => _MyAppState();
+  State<LibraryPage> createState() => _LibraryPageState();
 }
 
-class _MyAppState extends State<MyApp> {
-  int _selectedIndex = 0;
+class _LibraryPageState extends State<LibraryPage> {
+  int destination = 0;
+  String? selectedId;
 
-  static const _pages = [InboxPage(), ArticlesPage(), ChatPage()];
+  void showList() => setState(() => selectedId = null);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: DmAdaptiveScaffold(
+    final inLibrary = destination == 0;
+    final split = inLibrary &&
+        widget.documents.isNotEmpty &&
+        Breakpoints.mediumLargeAndUp.isActive(context);
+    final document = widget.documents[selectedId];
+    final detailOnly = inLibrary && !split && document != null;
+
+    Widget detail(BuildContext context) => document == null
+        ? const Center(child: Text('Choose a document'))
+        : DmMarkdown(
+            key: ValueKey(selectedId),
+            data: document.body,
+            padding: const EdgeInsets.all(16),
+          );
+
+    return PopScope<Object?>(
+      canPop: !detailOnly,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && detailOnly) showList();
+      },
+      child: DmScaffold(
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.inbox), label: 'Inbox'),
-          NavigationDestination(icon: Icon(Icons.article), label: 'Articles'),
-          NavigationDestination(icon: Icon(Icons.chat), label: 'Chat'),
+          NavigationDestination(
+              icon: Icon(Icons.book_outlined), label: 'Library'),
+          NavigationDestination(
+              icon: Icon(Icons.settings_outlined), label: 'Settings'),
         ],
-        selectedIndex: _selectedIndex,
-        onSelectedIndexChange: (i) => setState(() => _selectedIndex = i),
-        body: (_) => _pages[_selectedIndex],
-        secondaryBody: (_) => const DetailPanel(),
-        bodyRatio: 0.4,
-        useDrawer: true,
-        showCollapseToggle: true,
-        onExtendedChange: (extended) {
-          // Persist user preference
+        selectedIndex: destination,
+        onSelectedIndexChange: (index) => setState(() => destination = index),
+        appBarBreakpoint: Breakpoints.standard,
+        appBar: DmAppBar(
+          title: Text(inLibrary ? 'Library' : 'Settings'),
+          leading: detailOnly ? BackButton(onPressed: showList) : null,
+        ),
+        body: (context) {
+          if (!inLibrary) return widget.settings;
+          if (detailOnly) return detail(context);
+          if (widget.documents.isEmpty) {
+            return const Center(child: Text('No documents yet'));
+          }
+          return ListView(
+            key: const PageStorageKey('library'),
+            children: [
+              for (final entry in widget.documents.entries)
+                ListTile(
+                  title: Text(entry.value.title),
+                  selected: entry.key == selectedId,
+                  onTap: () => setState(() => selectedId = entry.key),
+                ),
+            ],
+          );
         },
+        secondaryBody: split ? detail : null,
+        bodyRatio: split ? 0.4 : null,
       ),
     );
   }
 }
 ```
+
+Here 840 is a design choice. Check that the list, rail and detail fit with localized text. Use a wider breakpoint if needed. Use Flutter `NavigationDestination` here. Standalone `DmBottomNav` takes `DmNavDestination` and `onDestinationSelected`. If the app already routes to detail, let the router own Back and reconcile the visible route on resize.
+
+In widget tests, set `tester.view.devicePixelRatio = 1` and vary `tester.view.physicalSize`. Register `resetDevicePixelRatio` and `resetPhysicalSize` with `addTearDown`. Check `MediaQuery.sizeOf(context).width` after pumping, including 839 → 840 → 839. Verify that detail appears once and the selection survives.
+
+## Avoid shell surprises
+
+- `DmScaffold` uses `smallBp`, `mediumBp`, `drawerBp` and defaults to `useDrawer: false` with zero transition duration. `DmAdaptiveScaffold` uses `smallBreakpoint`, `mediumBreakpoint`, `drawerBreakpoint` and defaults to `useDrawer: true` with a one-second transition. Drawer mode also requires a matching breakpoint, normally `Breakpoints.smallDesktop`.
+- The scaffold shows its app bar in drawer mode or when `appBarBreakpoint` matches. Set `Breakpoints.standard` when it should always be present.
+- To hide all navigation, own `navigationVisible`, enable `showNavigationToggle` and update state in `onNavigationVisibleChange`. Keep a way back. If `navigationRestoreInHeader: true` removes the floating restore control, provide a visible `DmAppBar(restoreNavigation: true)` or compose `DmNavigationHeader` in a custom header.
+- To collapse only the rail, use `showCollapseToggle` and optionally control `isExtendedOverride` via `onExtendedChange`. Check the [artwork and icon slots](duskmoon_icons.md).
+- For a custom shell use `AdaptiveLayout` with `SlotLayout(config: …)`. Map `Breakpoints.standard` and more specific breakpoints to `SlotLayout.from(key: …, builder: …)`. Use stable keys and size panes with `bodyRatio` and `bodyOrientation`. Test resizing in both directions and check focus after a slot disappears.
+
+## Foldables and companion displays
+
+`DuoScreenPolicy.splitBody` is the default. Separating hinges and occluding folds keep content clear of the obstruction. A non-occluding fold can be spanned when no second body is active. Use `DuoScreen.hingeOf(context)` when custom placement needs the separating bounds.
+
+For `DuoScreenPolicy.navigationOnSecondary`, stay on `DuoScreenRole.single` until the companion is connected. Use `primary` for the main body and `secondary` for navigation plus secondary content. Return to `single` on disconnect. Hidden slots may be disposed. Store shared state outside them. Use roles instead of the deprecated `displayId` and test disconnect, hinge layout and RTL in the target environment.

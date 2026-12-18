@@ -1,518 +1,100 @@
-# duskmoon_code_engine
+# Edit code and control a document
 
-Flutter code editor with an immutable document/state model and official Tree-sitter incremental parsing through `duskmoon_highlight`. Native builds require a C/C++ toolchain; web uses bundled ESM/Wasm assets. Requires Dart 3.14 / Flutter 3.50.
+Choose the smallest surface that supplies the needed behavior. DuskMoon 2.5.1 integrates Flutter and Tree-sitter. Use [duskmoon_highlight](duskmoon_highlight.md) directly for parsing without an editor.
 
-## Installation
+| Need | Import and widget | Language |
+| --- | --- | --- |
+| Themed editor inside an app | `duskmoon_ui` or `duskmoon_widgets` → `DmCodeEditor` | String such as `'dart'`. Unknown IDs fall back to plain text. |
+| Editor inside a validated form | `duskmoon_form` → `DmCodeEditorFieldBlocBuilder` | `CodeEditorFieldBloc(initialLanguage: …)` |
+| Low-level editor, extensions and controller | `duskmoon_code_engine` → `CodeEditorWidget` | `LanguageSupport?`, such as `dartLanguageSupport()` |
+| Engine shell with bars, title and actions | `import 'package:duskmoon_code_engine/duskmoon_code_engine.dart' as engine;` → `engine.DmCodeEditor` | `language` takes support, `languageName` is display text. |
 
-```yaml
-dependencies:
-  duskmoon_code_engine: ^2.1.0
-```
+The umbrella hides the engine's `DmCodeEditor` in favor of the widget wrapper. See [import boundaries](duskmoon_ui.md) before mixing the two. Give each editor bounded space using `Expanded` in a bounded column or a fixed-height region.
 
-```dart
-import 'package:duskmoon_code_engine/duskmoon_code_engine.dart';
-```
+## Keep a draft across rebuilds
 
-## CodeEditorWidget -- Main Editor Widget
-
-```dart
-CodeEditorWidget(
-  initialDoc: 'print("hello")',
-  language: dartLanguageSupport(),
-  theme: EditorTheme.dark(),
-  lineNumbers: true,
-  readOnly: false,
-  highlightActiveLine: true,
-  autofocus: false,
-  onStateChanged: (EditorState state) { /* ... */ },
-  controller: null,        // Optional EditorViewController
-  focusNode: null,         // Optional FocusNode
-  extensions: [],          // List<Extension>
-  minHeight: null,         // double?
-  maxHeight: 400.0,        // double?
-  padding: null,           // EdgeInsets?
-  scrollPhysics: null,     // ScrollPhysics?
-)
-```
-
-Parameters:
-- `initialDoc` -- initial text (ignored when `controller` is provided)
-- `language` -- `LanguageSupport` for syntax highlighting
-- `theme` -- `EditorTheme` (defaults to `EditorTheme.light()`)
-- `readOnly` -- disables user input
-- `lineNumbers` -- show/hide gutter
-- `highlightActiveLine` -- highlight the cursor line
-- `onStateChanged` -- callback on every state change
-- `controller` -- optional external `EditorViewController`
-- `extensions` -- additional `Extension` instances
-
-## DmCodeEditor -- Editor Shell With Bars
+For one initial value use `initialDoc` and `onChanged` and let the widget manage its controller. To modify content from outside, create one controller per document owner. This example takes an initial draft, exposes text changes and permits programmatic insertion.
 
 ```dart
-DmCodeEditor(
-  title: 'main.dart',
-  languageName: 'Dart',
-  initialDoc: 'void main() {}',
-  language: dartLanguageSupport(),
-  topBar: null,      // null => DmCodeEditorToolbar
-  bottomBar: null,   // null => DmCodeEditorStatusBar
-  actions: [
-    DmEditorAction.undo(controller),
-    DmEditorAction.redo(controller),
-    DmEditorAction.copy(controller),
-  ],
-  theme: EditorTheme.dark(),
-)
-```
-
-`DmCodeEditor` adds `topBar`, `bottomBar`, `title`, `actions`, and
-`languageName` to the `CodeEditorWidget` passthrough parameters.
-
-```dart
-DmCodeEditorToolbar(
-  title: 'main.dart',
-  actions: [DmEditorAction.search(controller)],
-  controller: controller,
-  decoration: null,
-)
-
-DmCodeEditorStatusBar(
-  controller: controller,
-  languageName: 'Dart',
-  decoration: null,
-)
-
-const DmEditorAction(icon: Icons.code, tooltip: 'Action', onPressed: fn);
-DmEditorAction.undo(controller);
-DmEditorAction.redo(controller);
-DmEditorAction.search(controller);
-DmEditorAction.copy(controller);
-```
-
-Advanced view exports: `EditorViewport`, `InlineSpan`, `HighlightBuilder`,
-`EditorView`, `LinePainter`, `GutterPainter`, `SelectionPainter`,
-`SearchPanel`, `LineColumn`, `PositionUtils`, `CursorBlink`, `InputHandler`,
-and `jsonHighlightMapping`.
-
-## EditorViewController -- Programmatic Control
-
-```dart
-final controller = EditorViewController(
-  text: 'Hello, world!',
-  language: dartLanguageSupport(),
-  theme: EditorTheme.dark(),
-  extensions: [historyExtension()],
-);
-
-// Read state
-controller.state;          // EditorState
-controller.document;       // Document
-controller.text;           // String
-
-// Modify
-controller.text = 'new content';
-controller.insertText('inserted');
-controller.replaceRange(0, 5, 'replacement');
-controller.setSelection(EditorSelection.cursor(10));
-
-// Change language at runtime
-controller.language = pythonLanguageSupport();
-
-// Change theme at runtime
-controller.theme = EditorTheme.light();
-
-// Dispatch raw transactions
-controller.dispatch(TransactionSpec(
-  changes: ChangeSet.of(controller.document.length, [
-    ChangeSpec(from: 0, to: 5, insert: 'Hi'),
-  ]),
-  selection: EditorSelection.cursor(2),
-));
-
-controller.dispose();
-```
-
-## Document Model
-
-### Document -- Immutable Rope-Backed Text
-
-```dart
-final doc = Document.fromString('line one\nline two\nline three');
-
-doc.length;                     // Total character count
-doc.lineCount;                  // Number of lines
-doc.lineAt(1);                  // Line (1-based) -> Line { from, to, text, number, length }
-doc.lineAtOffset(5);            // Line containing character offset 5
-doc.sliceString(0, 8);          // 'line one'
-doc.toString();                 // Full text
-doc.linesInRange(1, 2);         // Iterable<Line> for lines 1-2
-
-// Edits produce new Documents
-final newDoc = doc.replace(changeSet);
-```
-
-### ChangeSpec / ChangeSet -- Edits
-
-```dart
-// Single edit: replace range [from, to) with insert text
-ChangeSpec(from: 0, to: 5, insert: 'Hello')   // Replacement
-ChangeSpec(from: 10, to: 10, insert: ' world') // Pure insertion
-ChangeSpec.insert(10, ' world')                 // Convenience insertion
-ChangeSpec(from: 0, to: 5)                     // Pure deletion
-
-// Build a ChangeSet from specs (must be sorted, non-overlapping)
-final changes = ChangeSet.of(doc.length, [
-  ChangeSpec(from: 0, to: 5, insert: 'Hello'),
-  ChangeSpec(from: 10, to: 10, insert: '!'),
-]);
-
-changes.oldLength;     // Original doc length
-changes.newLength;     // New doc length
-changes.docChanged;    // Whether anything was modified
-changes.mapPos(8);     // Map old position to new position
-changes.compose(other); // Combine two sequential changesets
-changes.invert(rope);  // Create inverse changeset for undo
-```
-
-## State System
-
-### EditorState -- Immutable State Snapshot
-
-```dart
-// Create initial state
-final state = EditorState.create(
-  docString: 'Hello, world!',
-  selection: EditorSelection.cursor(0),
-  extensions: [
-    dartLanguageSupport().extension,
-    historyExtension(),
-  ],
-);
-
-state.doc;           // Document
-state.selection;     // EditorSelection
-
-// Read facet and field values
-state.facet(someFacet);
-state.field(someStateField);
-
-// Produce a new state via Transaction
-final tr = state.update(TransactionSpec(
-  changes: ChangeSet.of(state.doc.length, [
-    ChangeSpec(from: 0, to: 5, insert: 'Hi'),
-  ]),
-));
-final newState = tr.state;
-```
-
-### TransactionSpec -- Describing Changes
-
-```dart
-TransactionSpec(
-  changes: changeSet,                       // ChangeSet?
-  selection: EditorSelection.cursor(10),   // EditorSelection?
-  effects: [someEffect.of(value)],         // List<StateEffect>
-  annotations: [Annotation(type, value)],  // List<Annotation>
-  scrollIntoView: true,                    // bool
-)
-```
-
-### Transaction -- Applied Change
-
-```dart
-final tr = state.update(spec);
-tr.startState;       // EditorState before
-tr.state;            // EditorState after (lazily computed)
-tr.changes;          // ChangeSet?
-tr.selection;        // EditorSelection
-tr.docChanged;       // bool
-tr.selectionChanged; // bool
-```
-
-### EditorSelection / SelectionRange
-
-```dart
-// Cursor (collapsed selection)
-EditorSelection.cursor(10);
-
-// Selection range
-EditorSelection.single(anchor: 5, head: 15);
-
-// Multi-cursor
-EditorSelection(ranges: [
-  SelectionRange.cursor(10),
-  SelectionRange(anchor: 20, head: 30),
-], mainIndex: 0);
-
-// Selection properties
-selection.main;          // Primary SelectionRange
-selection.ranges;        // All ranges
-range.anchor;            // Anchor position
-range.head;              // Head (cursor) position
-range.from;              // min(anchor, head)
-range.to;                // max(anchor, head)
-range.isEmpty;           // anchor == head
-```
-
-## Language Support
-
-19 built-in languages, each with a factory function returning `LanguageSupport`:
-
-| Language | Factory |
-|----------|---------|
-| Dart | `dartLanguageSupport()` |
-| JavaScript | `javascriptLanguageSupport()` |
-| Python | `pythonLanguageSupport()` |
-| HTML | `htmlLanguageSupport()` |
-| CSS | `cssLanguageSupport()` |
-| JSON | `jsonLanguageSupport()` |
-| Markdown | `markdownLanguageSupport()` |
-| Rust | `rustLanguageSupport()` |
-| Go | `goLanguageSupport()` |
-| YAML | `yamlLanguageSupport()` |
-| C/C++ | `cLanguageSupport()` |
-| Elixir | `elixirLanguageSupport()` |
-| Java | `javaLanguageSupport()` |
-| Kotlin | `kotlinLanguageSupport()` |
-| PHP | `phpLanguageSupport()` |
-| Ruby | `rubyLanguageSupport()` |
-| Erlang | `erlangLanguageSupport()` |
-| Swift | `swiftLanguageSupport()` |
-| Zig | `zigLanguageSupport()` |
-
-### LanguageRegistry -- Dynamic Lookup
-
-```dart
-// Lookup by name, file extension, or MIME type
-final lang = LanguageRegistry.byName('dart');
-final lang2 = LanguageRegistry.byExtension('py');
-final lang3 = LanguageRegistry.byMimeType('application/json');
-final allNames = LanguageRegistry.names;
-```
-
-### Additional bundled grammars
-
-```dart
-final support = treeSitterLanguageSupport('bash'); // null if unbundled
-```
-
-The runtime bundles 95 grammars. Named factories provide editor metadata;
-generic support uses the selected grammar's query captures. Adding an unbundled
-language requires updating `duskmoon_highlight` sources/manifest/Wasm/query assets.
-Widgets and controllers initialize web grammar assets automatically; await
-`controller.ready` before requiring syntax immediately after construction.
-
-## EditorTheme -- Visual Configuration
-
-```dart
-// Built-in themes
-EditorTheme.light()
-EditorTheme.dark()
-
-// Custom theme
-EditorTheme(
-  background: Color(0xFF1E1E1E),
-  foreground: Color(0xFFD4D4D4),
-  gutterBackground: Color(0xFF252526),
-  gutterForeground: Color(0xFF858585),
-  gutterActiveForeground: Color(0xFFC6C6C6),
-  selectionBackground: Color(0xFF264F78),
-  cursorColor: Color(0xFFD4D4D4),
-  cursorWidth: 2.0,
-  lineHighlight: Color(0x0AFFFFFF),
-  searchMatchBackground: Color(0x55FFCC00),
-  searchActiveMatchBackground: Color(0xAAFFCC00),
-  matchingBracketBackground: Color(0x3300CC00),
-  matchingBracketOutline: Color(0xFF00CC00),
-  scrollbarThumb: Color(0x33FFFFFF),
-  scrollbarTrack: Color(0x0AFFFFFF),
-  highlightStyle: myHighlightStyle,
-)
-```
-
-## Syntax Highlighting -- Tag, TagStyle, HighlightStyle
-
-### Tag -- Syntax Token Categories
-
-Hierarchical tag system. Child tags fall back to parent styles.
-
-| Category | Tags |
-|----------|------|
-| Comment | `Tag.comment`, `Tag.lineComment`, `Tag.blockComment` |
-| Name | `Tag.name_`, `Tag.variableName`, `Tag.typeName`, `Tag.propertyName`, `Tag.className`, `Tag.namespace` |
-| Literal | `Tag.literal`, `Tag.string`, `Tag.number`, `Tag.integer`, `Tag.float`, `Tag.bool_`, `Tag.null_`, `Tag.regexp`, `Tag.escape`, `Tag.atom`, `Tag.url`, `Tag.character` |
-| Keyword | `Tag.keyword`, `Tag.self_`, `Tag.operatorKeyword`, `Tag.controlKeyword`, `Tag.definitionKeyword`, `Tag.moduleKeyword` |
-| Other | `Tag.operator_`, `Tag.function_`, `Tag.punctuation`, `Tag.paren`, `Tag.brace`, `Tag.separator`, `Tag.meta`, `Tag.annotation_`, `Tag.invalid`, `Tag.definition`, `Tag.constant`, `Tag.local`, `Tag.special` |
-| Content | `Tag.content`, `Tag.heading`, `Tag.emphasis`, `Tag.strong`, `Tag.link`, `Tag.strikethrough` |
-
-### Custom HighlightStyle
-
-```dart
-final myHighlight = HighlightStyle([
-  TagStyle(Tag.keyword, TextStyle(color: Color(0xFF569CD6), fontWeight: FontWeight.bold)),
-  TagStyle(Tag.string, TextStyle(color: Color(0xFFCE9178))),
-  TagStyle(Tag.comment, TextStyle(color: Color(0xFF6A9955), fontStyle: FontStyle.italic)),
-  TagStyle(Tag.number, TextStyle(color: Color(0xFFB5CEA8))),
-  TagStyle(Tag.typeName, TextStyle(color: Color(0xFF4EC9B0))),
-  TagStyle(Tag.function_, TextStyle(color: Color(0xFFDCDCAA))),
-  TagStyle(Tag.variableName, TextStyle(color: Color(0xFF9CDCFE))),
-]);
-
-// Default styles included:
-defaultLightHighlight  // VS Code light-style colors
-defaultDarkHighlight   // VS Code dark-style colors
-```
-
-## Extension / Facet System
-
-### Extension -- Base Type (sealed)
-
-All editor configuration is expressed as `Extension` values:
-- `StateField<T>` -- per-state computed value updated on each transaction
-- `Facet<Input, Output>` -- aggregated configuration (combine multiple inputs)
-- `ExtensionGroup` -- bundle multiple extensions
-- `PrecedenceExtension` -- wrap with priority ordering
-- `Compartment` -- dynamically reconfigurable extension slot
-
-```dart
-// Group extensions
-ExtensionGroup([
-  historyExtension(),
-  dartLanguageSupport().extension,
-])
-
-// Precedence wrapping
-prec(Precedence.override_, myExtension)
-```
-
-### Precedence Levels
-
-```dart
-enum Precedence { fallback, base, extend, override_ }
-```
-
-## Tree-sitter incremental parsing
-
-```dart
-final tree = syntaxTree(state); // Immutable SyntaxSnapshot?
-final available = syntaxTreeAvailable(state);
-for (final child in tree?.rootNode.children ?? <SyntaxNode>[]) {
-  print('${child.type}: ${child.from}-${child.to}');
-}
-```
-
-All offsets count UTF-16 code units. Each editor owns a session; snapshots remain
-valid after edits or disposal. Raw-state users on web must await
-`support.ensureInitialized()` before creating state or retain the state returned
-by `await ensureSyntaxTree(state)`. Call `disposeSyntax(state)` when finished;
-controllers/widgets manage this automatically. Lezer/StreamLanguage parser APIs
-are removed. Queries do not yet orchestrate embedded-language injections or
-local-scope analysis.
-
-## EditorCommands -- Built-In Commands
-
-```dart
-// Cursor movement
-EditorCommands.cursorCharRight(state)   // TransactionSpec?
-EditorCommands.cursorCharLeft(state)
-EditorCommands.cursorLineDown(state)
-EditorCommands.cursorLineUp(state)
-EditorCommands.cursorLineStart(state)
-EditorCommands.cursorLineEnd(state)
-EditorCommands.cursorDocStart(state)
-EditorCommands.cursorDocEnd(state)
-EditorCommands.cursorWordRight(state)
-EditorCommands.cursorWordLeft(state)
-
-// Selection
-EditorCommands.selectCharRight(state)
-EditorCommands.selectCharLeft(state)
-EditorCommands.selectWordRight(state)
-EditorCommands.selectWordLeft(state)
-EditorCommands.selectAll(state)
-
-// Editing
-EditorCommands.insertText(state, 'hello')
-EditorCommands.insertNewline(state)
-EditorCommands.insertTab(state)
-EditorCommands.deleteCharBackward(state)
-EditorCommands.deleteCharForward(state)
-EditorCommands.deleteSelection(state)
-EditorCommands.deleteWordBackward(state)
-EditorCommands.deleteWordForward(state)
-
-// Line operations
-EditorCommands.deleteLine(state)
-EditorCommands.duplicateLine(state)
-EditorCommands.moveLineUp(state)
-EditorCommands.moveLineDown(state)
-
-// History (requires historyExtension())
-EditorCommands.undo(state)
-EditorCommands.redo(state)
-```
-
-## Keymap
-
-```dart
-// Default keymap is auto-applied by CodeEditorWidget
-final keymap = defaultKeymap();
-
-// Custom key binding
-KeyBinding(
-  key: LogicalKeyboardKey.keyS,
-  ctrl: true,
-  run: (view) { /* save handler */ return true; },
-)
-```
-
-## Complete Example
-
-```dart
+import 'package:duskmoon_ui/duskmoon_ui.dart';
 import 'package:flutter/material.dart';
-import 'package:duskmoon_code_engine/duskmoon_code_engine.dart';
 
-class CodeEditorPage extends StatefulWidget {
-  const CodeEditorPage({super.key});
+class SourceDraft extends StatefulWidget {
+  const SourceDraft(
+      {super.key, required this.initial, required this.onChanged});
+
+  final String initial;
+  final ValueChanged<String> onChanged;
 
   @override
-  State<CodeEditorPage> createState() => _CodeEditorPageState();
+  State<SourceDraft> createState() => _SourceDraftState();
 }
 
-class _CodeEditorPageState extends State<CodeEditorPage> {
-  late final EditorViewController _controller;
+class _SourceDraftState extends State<SourceDraft> {
+  late final EditorViewController controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = EditorViewController(
-      text: 'void main() {\n  print("Hello, world!");\n}\n',
-      language: dartLanguageSupport(),
-      theme: EditorTheme.dark(),
-      extensions: [historyExtension()],
-    );
+    controller = EditorViewController(text: widget.initial);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    controller.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Code Editor')),
-      body: CodeEditorWidget(
-        controller: _controller,
-        lineNumbers: true,
-        highlightActiveLine: true,
-        autofocus: true,
-        onStateChanged: (state) {
-          // React to changes
-        },
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DmButton(
+            variant: DmButtonVariant.text,
+            onPressed: () => controller.insertText('// '),
+            child: const Text('Insert comment marker'),
+          ),
+          Expanded(
+            child: DmCodeEditor(
+              controller: controller,
+              language: 'dart',
+              onChanged: widget.onChanged,
+            ),
+          ),
+        ],
+      );
 }
 ```
+
+- `initialDoc` seeds an internal controller. With an external controller, initialize its `text` yourself. Use `onChanged` for text and `onStateChanged` for selections and other state. Do not reassign text on every parent rebuild.
+- `insertText` replaces the active selection. `replaceRange(from, to, replacement)` targets a range. Setting `controller.text` replaces the document within the session and places the cursor at the end. `openDocument(text, language: …)` starts a new session and resets selection and history. Decide what to do with unsaved edits first.
+- Use `controller.setSelection(EditorSelection.cursor(offset))` or `EditorSelection.single(anchor: …, head: …)`. Inspect `canUndo` and `canRedo`. Dispatch non-null command results such as `EditorCommands.undo(controller.state)`. Disable editing actions in read-only views.
+- `DmCodeEditorTheme.fromContext(context)` adapts to the widget theme. `DmEditorTheme.fromTheme(themeData)` is available via the umbrella. The engine supports `EditorTheme.light()` and `.dark()`. For shell actions use `DmEditorAction.undo(controller)` or a custom action with `icon`, `tooltip` and `onPressed`. Check the [toolbar artwork terms](duskmoon_icons.md).
+
+## Apply a transaction outside a widget
+
+Use the pre-edit document length and offsets to construct the change set. The resulting state is immutable. Keep the new state.
+
+```dart
+import 'package:duskmoon_code_engine/duskmoon_code_engine.dart';
+
+EditorState appendLine(EditorState state, String line) {
+  final end = state.doc.length;
+  final text = '$line\n';
+  final changes = ChangeSet.of(end, [ChangeSpec.insert(end, text)]);
+  return state
+      .update(TransactionSpec(
+        changes: changes,
+        selection: EditorSelection.cursor(end + text.length),
+      ))
+      .state;
+}
+```
+
+For a live view, prefer `controller.dispatch(spec)` so listeners and history are updated. `Document.fromString`, `lineAtOffset` and `sliceString` provide document access. Use `Extension` values for editor behavior, `StateField` for per-state data, `Facet` for configuration and `Compartment` for reconfiguration. Keep custom highlighting in `HighlightStyle` and `TagStyle`.
+
+## Syntax readiness
+
+Resolve support through `LanguageRegistry.byName`, `.byExtension`, `.byMimeType` or a named factory. For a known bundled ID use `treeSitterLanguageSupport('bash')`. The widget and controller initialize web assets. Await `controller.ready` before relying on syntax and guard against a document switch while waiting.
+
+Raw state users can await `support.ensureInitialized()` before creating `EditorState.create(docString: source, extensions: [support.extension])`, or retain the state returned by `await ensureSyntaxTree(state)`. Read `syntaxTree(state)` and call `disposeSyntax(state)` when finished. Controllers and widgets manage their own sessions. Test typing, selection, undo, opening a different file, language changes, theme changes and disposal.
