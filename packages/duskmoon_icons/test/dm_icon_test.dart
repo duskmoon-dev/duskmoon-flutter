@@ -119,6 +119,54 @@ void main() {
     expect(DmIcons.enableSolid.data.svg, isNot(DmIcons.disableSolid.data.svg));
   });
 
+  test('typed organization and project marks resolve independently', () {
+    const marks = {
+      'gsmlg-dev': DmBrandIcons.gsmlgDev,
+      'gsmlg-app': DmBrandIcons.gsmlgApp,
+      'gsmlg-opt': DmBrandIcons.gsmlgOpt,
+      'gsmlg-ci': DmBrandIcons.gsmlgCi,
+      'gsmlg-games': DmBrandIcons.gsmlgGames,
+      'gsmlg': DmBrandIcons.gsmlg,
+      'gao-os': DmBrandIcons.gaoOs,
+      'gaoos': DmBrandIcons.gaoos,
+      'duskmoon': DmBrandIcons.duskmoon,
+      'duskmoon-icons': DmBrandIcons.duskmoonIcons,
+      'duskmoon-code-engine': DmBrandIcons.duskmoonCodeEngine,
+      'duskmoon-visualization': DmBrandIcons.duskmoonVisualization,
+    };
+    for (final entry in marks.entries) {
+      final id = 'brand:${entry.key}';
+      expect(entry.value.id, id);
+      expect(resolveDmIcon(id)?.data, same(entry.value.data));
+      for (final variant in ['mark', 'small', 'mono', 'reversed']) {
+        final ref = resolveDmIcon(id, variant: variant)!;
+        expect(ref.data, same(entry.value.definition.variants[variant]));
+        expect(ref.mirrorInRtl, isFalse);
+      }
+    }
+    expect(resolveDmIcon('gsmlg-dev'), isNull);
+    expect(resolveDmIcon('artwork:gsmlg-dev-banner'), isNull);
+  });
+
+  test('alternate designs and lettering use explicit brand references', () {
+    for (final ref in const [
+      DmBrandIcons.yellowDogAlternative,
+      DmBrandIcons.agentNoteAlternative,
+      DmBrandIcons.gaosenseAlternative,
+      DmBrandIcons.fornacastAlternative,
+    ]) {
+      expect(ref.variant, 'alternative');
+      expect(
+          resolveDmIcon(ref.id, variant: 'alternative')?.data, same(ref.data));
+      expect(resolveDmIcon(ref.id)?.variant, 'mark');
+    }
+    expect(resolveDmIcon('brand:gsmlg-dev-wordmark')?.data,
+        same(DmBrandIcons.gsmlgDevWordmark.data));
+    expect(resolveDmIcon('brand:gsmlg-dev-lockup', variant: 'reversed')?.data,
+        same(DmBrandIcons.gsmlgDevLockupReversed.data));
+    expect(resolveDmIcon('brand:gsmlg-dev-lockup', variant: 'small'), isNull);
+  });
+
   testWidgets('brand lockup retains its aspect ratio and does not mirror',
       (tester) async {
     const ref = DmBrandIcons.duskmoonLockup;

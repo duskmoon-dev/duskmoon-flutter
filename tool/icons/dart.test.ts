@@ -7,9 +7,9 @@ import { generateDart, type Catalog } from './dart.ts';
 
 const design = resolve(process.env.DESIGN_ROOT ?? join(import.meta.dir, '../../../design'));
 const { readCatalog } = await import(pathToFileURL(join(design, 'scripts/icons/build.ts')).href);
+const catalog: Catalog = readCatalog(design);
 
 test('preserves the UI notice in generated SVGs and the distributed license', () => {
-  const catalog: Catalog = readCatalog(design);
   const { spdx, credit, source, url } = catalog.uiArtworkLicense;
   const license = readFileSync(join(import.meta.dir, '../../packages/duskmoon_icons/LICENSE'), 'utf8');
   for (const value of [spdx, credit, source, url]) expect(license).toContain(value);
@@ -31,6 +31,22 @@ test('preserves the UI notice in generated SVGs and the distributed license', ()
     .toThrow('Missing UI artwork notice on ui:enable/solid');
 });
 
+test('ships every brand variant without pulling the registry into static imports', () => {
+  const generated = generateDart(catalog);
+  const entry = readFileSync(join(import.meta.dir, '../../packages/duskmoon_icons/lib/duskmoon_icons.dart'), 'utf8');
+  expect(entry).not.toMatch(/(?:import|export) ['"][^'"]*registry\.dart/);
+  expect(generated.get('dm_icons.g.dart')).not.toContain('registry.dart');
+  const registry = generated.get('generated/registry.dart')!;
+  for (const icon of catalog.icons.filter(icon => icon.id.startsWith('brand:'))) {
+    const file = 'generated/' + icon.id.replace(':', '/').replaceAll('-', '_') + '.dart';
+    expect(registry).toContain(JSON.stringify(icon.id) + ':');
+    for (const { svg } of Object.values(icon.variants)) {
+      expect(generated.get(file)).toContain(JSON.stringify(svg).replaceAll('$', '\\$'));
+    }
+  }
+  expect(registry).not.toContain('artwork:');
+});
+
 test('keeps the UI grant separate from brand artwork in package notices', () => {
   const root = resolve(import.meta.dir, '../..');
   for (const file of [
@@ -49,8 +65,7 @@ test('generates the package from artwork alone and reflects an SVG edit', () => 
   const root = mkdtempSync(join(tmpdir(), 'flutter-icon-sources-'));
   try {
     cpSync(join(design, 'icons'), join(root, 'icons'), { recursive: true });
-    const catalog: Catalog = readCatalog(root);
-    const before = generateDart(catalog);
+    const before = generateDart(readCatalog(root));
     expect(before.get('dm_icons.g.dart')).toContain('static const add = DmIconRef(');
     expect(before.get('dm_icons.g.dart')).not.toContain('registry.dart');
     expect(before.get('generated/registry.dart')).toContain('"brand:duskmoon"');
@@ -69,10 +84,9 @@ test('generates the package from artwork alone and reflects an SVG edit', () => 
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-});
+}, 30_000);
 
 test('rejects ambiguous Dart names before writing the package', () => {
-  const catalog: Catalog = readCatalog(design);
   const base = catalog.icons.find(icon => icon.id === 'ui:add')!;
   const icons = [{ ...base, id: 'ui:zoom-2' }, { ...base, id: 'ui:zoom2' }];
   expect(() => generateDart({ ...catalog, icons })).toThrow('Duplicate Dart field: DmIcons.zoom2');

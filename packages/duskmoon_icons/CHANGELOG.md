@@ -1,3 +1,11 @@
+## Unreleased
+
+- Sync the [design catalog](https://github.com/duskmoon-dev/design/commit/8c4504acdd5dad9253b16e47ac16112e4639e4ba)
+  with 320 UI icons and 145 brand assets across 905 SVG variants.
+- Add organization, software and component marks to `DmBrandIcons` and the
+  opt-in registry. Include small, monochrome and reversed marks, plus
+  lettering, lockups and alternate concepts where provided.
+
 ## 2.5.1
 
 - Embed credit and license notices in the original UI SVGs and record the

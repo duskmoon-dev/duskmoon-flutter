@@ -20,6 +20,26 @@ accessible action/state labels and keep their glyph decorative.
 fixed palette. Select mono/reversed/small variants explicitly. `monoColor` is
 accepted only with mono variants, and brand geometry never mirrors.
 
+Browse the [brand gallery](https://duskmoon-dev.github.io/design/brands/) to
+compare full-size and optical small masters. The package includes 109 marks,
+18 wordmarks and 18 lockups. These include earlier drafts kept for compatibility.
+Use these members of `DmBrandIcons` for common cases.
+
+| Use | Typed member | Registry ID | Variant |
+| --- | --- | --- | --- |
+| Organization avatar | `gsmlgDevSmall` | `brand:gsmlg-dev` | `small` |
+| Application publisher | `gsmlgApp` | `brand:gsmlg-app` | `mark` |
+| Developer toolbox | `gsmlgMono` | `brand:gsmlg` | `mono` |
+| Gao-OS organization | `gaoOs` | `brand:gao-os` | `mark` |
+| GaoOS operating system | `gaoos` | `brand:gaoos` | `mark` |
+| Design system package | `duskmoonIcons` | `brand:duskmoon-icons` | `mark` |
+| Agent Note signature | `agentNoteLockupReversed` | `brand:agent-note-lockup` | `reversed` |
+| Yellow Dog concept | `yellowDogAlternative` | `brand:yellow-dog` | `alternative` |
+
+The `alternative` variant is also available for Agent Note, GaoSense and
+Fornacast. Wide artwork such as the GSMLG.DEV banner stays in the separate
+[Artwork gallery](https://duskmoon-dev.github.io/design/artwork/).
+
 The normal library exports static references to individual generated definitions
 and does not load a runtime registry. For runtime strings, explicitly import
 `duskmoon_icons_registry.dart` and call `resolveDmIcon`. It resolves exact
