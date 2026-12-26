@@ -1,4 +1,4 @@
-## Unreleased
+## 2.6.0
 
 - Sync the [design catalog](https://github.com/duskmoon-dev/design/commit/8c4504acdd5dad9253b16e47ac16112e4639e4ba)
   with 320 UI icons and 145 brand assets across 905 SVG variants.
