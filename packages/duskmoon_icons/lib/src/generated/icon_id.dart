@@ -120,6 +120,7 @@ enum IconId {
   brandRepub("brand:repub"),
   brandRocknix("brand:rocknix"),
   brandRocknixOs("brand:rocknix-os"),
+  brandSamgita("brand:samgita"),
   brandSanctum("brand:sanctum"),
   brandSanctumLockup("brand:sanctum-lockup"),
   brandSanctumWordmark("brand:sanctum-wordmark"),

@@ -1,9 +1,9 @@
 {
   "repository": "duskmoon-dev/design",
   "catalogVersion": "0.1.0-draft",
-  "sourceCommit": "8c4504acdd5dad9253b16e47ac16112e4639e4ba",
-  "contentHash": "402c2b85db9acd6985a27e0154f356f03c23134f0b05036c73cd50391bc60fb0",
-  "sourceHash": "87f774311cd5daa16ffa88f8bb149439dc1cc560b85c854f9d828256e1cd2b59",
+  "sourceCommit": "21bdd4a6e2cf67e9ecd2e9d7d3c42932e120f38b",
+  "contentHash": "98d8ab9219d4866163b8bce0d01f1e93caaacea066c884379c462ed3a874c60c",
+  "sourceHash": "334cea7bb62e6a8e0ac9a47b66b163bbb54625897c4788077c0df9e0e842fb6b",
   "uiArtworkLicense": {
     "spdx": "CC-BY-NC-ND-4.0",
     "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
@@ -11,6 +11,6 @@
     "source": "https://github.com/duskmoon-dev/design/tree/main/icons/ui"
   },
   "uiCount": 320,
-  "brandAssetCount": 145,
-  "variantCount": 905
+  "brandAssetCount": 146,
+  "variantCount": 909
 }
