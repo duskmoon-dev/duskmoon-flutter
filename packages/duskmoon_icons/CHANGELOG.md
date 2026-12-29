@@ -1,4 +1,4 @@
-## Unreleased
+## 2.7.0
 
 - Add the [Samgita product mark](https://github.com/duskmoon-dev/design/issues/19)
   to `DmBrandIcons` and the opt-in registry as `brand:samgita`. Use
