@@ -127,6 +127,7 @@ void main() {
       'gsmlg-ci': DmBrandIcons.gsmlgCi,
       'gsmlg-games': DmBrandIcons.gsmlgGames,
       'gsmlg': DmBrandIcons.gsmlg,
+      'samgita': DmBrandIcons.samgita,
       'gao-os': DmBrandIcons.gaoOs,
       'gaoos': DmBrandIcons.gaoos,
       'duskmoon': DmBrandIcons.duskmoon,
@@ -146,6 +147,24 @@ void main() {
     }
     expect(resolveDmIcon('gsmlg-dev'), isNull);
     expect(resolveDmIcon('artwork:gsmlg-dev-banner'), isNull);
+  });
+
+  testWidgets('compact Samgita mark fits a 16 px navigation slot in RTL',
+      (tester) async {
+    const ref = DmBrandIcons.samgitaSmall;
+    expect(
+        resolveDmIcon('brand:samgita', variant: 'small')?.data, same(ref.data));
+    expect(ref.data.svg, isNot(DmBrandIcons.samgita.data.svg));
+    await tester.pumpWidget(host(
+      const Center(
+          child: DmBrandMark(ref, height: 16, semanticLabel: 'Samgita')),
+      direction: TextDirection.rtl,
+    ));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(SvgPicture)), const Size.square(16));
+    expect(find.bySemanticsLabel('Samgita'), findsOneWidget);
+    expect(find.byType(Transform), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   test('alternate designs and lettering use explicit brand references', () {

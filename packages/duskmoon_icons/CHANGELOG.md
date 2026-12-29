@@ -1,3 +1,9 @@
+## Unreleased
+
+- Add the [Samgita product mark](https://github.com/duskmoon-dev/design/issues/19)
+  to `DmBrandIcons` and the opt-in registry as `brand:samgita`. Use
+  `samgitaSmall` for 16 px navigation. Mono and reversed variants are also available.
+
 ## 2.6.0
 
 - Sync the [design catalog](https://github.com/duskmoon-dev/design/commit/8c4504acdd5dad9253b16e47ac16112e4639e4ba)

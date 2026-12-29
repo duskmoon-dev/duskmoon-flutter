@@ -21,7 +21,7 @@ fixed palette. Select mono/reversed/small variants explicitly. `monoColor` is
 accepted only with mono variants, and brand geometry never mirrors.
 
 Browse the [brand gallery](https://duskmoon-dev.github.io/design/brands/) to
-compare full-size and optical small masters. The package includes 109 marks,
+compare full-size and optical small masters. The package includes 110 marks,
 18 wordmarks and 18 lockups. These include earlier drafts kept for compatibility.
 Use these members of `DmBrandIcons` for common cases.
 
@@ -33,6 +33,8 @@ Use these members of `DmBrandIcons` for common cases.
 | Gao-OS organization | `gaoOs` | `brand:gao-os` | `mark` |
 | GaoOS operating system | `gaoos` | `brand:gaoos` | `mark` |
 | Design system package | `duskmoonIcons` | `brand:duskmoon-icons` | `mark` |
+| Samgita app bar | `samgita` | `brand:samgita` | `mark` |
+| Samgita navigation at 16 px | `samgitaSmall` | `brand:samgita` | `small` |
 | Agent Note signature | `agentNoteLockupReversed` | `brand:agent-note-lockup` | `reversed` |
 | Yellow Dog concept | `yellowDogAlternative` | `brand:yellow-dog` | `alternative` |
 
